@@ -1,4 +1,3 @@
-// /sitemap.xml: the Lobby and the Portfolio pages in the nav. Needs SITE_URL (absolute URLs); empty without it.
 import { pages } from '../data/pages';
 
 export function GET({ site }: { site?: URL }) {

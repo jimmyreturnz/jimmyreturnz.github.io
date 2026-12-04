@@ -18,7 +18,6 @@
   .wrap{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
   svg.vh{display:block;overflow:visible}
 
-  /* ---------- poster ---------- */
   .poster{position:relative;aspect-ratio:1/1;max-width:640px;margin:0 auto 48px;overflow:hidden;
     border-radius:28px;border:4px solid var(--ink);
     background:radial-gradient(circle at 80% 15%,#ffe3f0 0,transparent 45%),
@@ -41,14 +40,12 @@
   .title small{display:inline-block;margin-top:8px;font-family:'Orbitron';font-weight:700;font-size:clamp(11px,2.4vw,16px);
     letter-spacing:.3em;background:var(--ink);color:var(--butter);padding:6px 14px;border-radius:99px}
 
-  /* ---------- grid ---------- */
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
   .cell{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:14px 12px 10px;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;min-height:150px}
   .cell svg{flex:1}
   .cell svg{width:100%;max-height:80px}
   .cell code{font-size:12px;font-family:ui-monospace,monospace;background:var(--cream);padding:2px 6px;border-radius:6px}
 
-  /* ---------- fonts ---------- */
   .fonts{display:grid;gap:10px}
   .font{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
   .font span{font-size:clamp(22px,5vw,34px);line-height:1.1}
@@ -63,7 +60,6 @@
   <h1>Vectorheart kit</h1>
   <p>Original pastel elements, recoloured with CSS <code>color</code>. Rotated -35° for the speed-line look.</p>
 
-  <!-- POSTER -->
   <div class="poster" aria-label="Composition demo">
     <svg class="vh spin" style="position:absolute;right:-12%;top:-12%;width:48%;color:var(--lav)"><use href="#vh-rings"/></svg>
     <svg class="vh" style="position:absolute;right:6%;top:18%;width:16%;color:var(--pink)"><use href="#vh-target"/></svg>
@@ -100,11 +96,9 @@
     <div class="title"><b>PORTFOLIO</b><small>♥ ENTER ♥</small></div>
   </div>
 
-  <!-- ELEMENT GRID -->
   <h2>Elements</h2>
   <div class="grid" id="grid"></div>
 
-  <!-- FONTS -->
   <h2>Fonts</h2>
   <div class="fonts">
     <div class="font"><span style="font-family:'Zen Dots'">Quaoar 4K ♥</span><em>Zen Dots · display / logo</em></div>
@@ -116,10 +110,8 @@
 </div>
 
 <script>
-  // Inline the sprite so <use href="#id"> works everywhere (external <use> + gradients is flaky in some browsers).
   fetch('vectorheart.svg').then(r => r.text()).then(t => {
     document.getElementById('sprite').innerHTML = t;
-    // give each <svg class="vh"> its symbol's viewBox so width alone sizes it correctly
     document.querySelectorAll('svg.vh:not([viewBox])').forEach(svg => {
       const sym = document.getElementById(svg.querySelector('use').getAttribute('href').slice(1));
       svg.setAttribute('viewBox', sym.getAttribute('viewBox'));

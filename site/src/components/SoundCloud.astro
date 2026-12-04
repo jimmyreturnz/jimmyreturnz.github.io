@@ -1,8 +1,4 @@
 ---
-// SoundCloud playlist/track embed. Click-to-load: nothing from SoundCloud is fetched until the visitor asks,
-// which keeps pages fast and avoids third-party cookies on first view.
-// Volume can later be ducked under Feature audio via the SoundCloud Widget API (w.soundcloud.com/player/api.js).
-// CSP: allow frame-src https://w.soundcloud.com (and script-src for api.js if the Widget API is used).
 import Vh from './Vh.astro';
 interface Props { url: string; title?: string }
 const { url, title = 'My SoundCloud playlist' } = Astro.props;

@@ -1,9 +1,4 @@
 import { tap, normGain, SONG_LUFS } from './audio';
-// Song preview + seek slider for chart players.
-// - Nothing loads until the visitor presses play (audio is preload="none").
-// - Only one chart plays at a time; switching 4K/7K or leaving the page pauses it.
-// - Emits `jr:feature-audio` ({ playing, id }) so the BGM can crossfade, and `jr:chart-time` (seconds)
-//   on each player so the note renderer (animation pass) can follow the slider.
 
 const mmss = (t: number) => {
   const s = Math.max(0, Math.floor(t));
@@ -46,8 +41,8 @@ function setup(root: HTMLElement) {
     render(audio.currentTime);
   });
   audio.addEventListener('play', () => {
-    audio.volume = normGain(Number(audio.dataset.lufs), SONG_LUFS); // these songs are mastered very loud
-    tap(audio); // the visualizers listen to the song
+    audio.volume = normGain(Number(audio.dataset.lufs), SONG_LUFS);
+    tap(audio);
     pp.setAttribute('aria-pressed', 'true');
     pp.querySelector('.sr-only')!.textContent = 'Pause preview';
     cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
@@ -60,7 +55,7 @@ function setup(root: HTMLElement) {
     render(audio.currentTime);
     document.dispatchEvent(new CustomEvent('jr:feature-audio', { detail: { playing: false, id } }));
   };
-  audio.addEventListener('seeked', () => { if (!dragging) render(audio.currentTime); }); // the browser lands on its own nearest frame: show where it really is
+  audio.addEventListener('seeked', () => { if (!dragging) render(audio.currentTime); });
   audio.addEventListener('pause', stopped);
   audio.addEventListener('ended', stopped);
 
@@ -68,11 +63,9 @@ function setup(root: HTMLElement) {
     if (audio.paused) { pauseAll(audio); void audio.play(); } else audio.pause();
   });
 
-  // Dragging shows the target time; the song jumps when released.
   seek.addEventListener('input', () => { dragging = true; render(Number(seek.value)); });
   seek.addEventListener('change', () => { dragging = false; seekTo(Number(seek.value)); });
 
-  // Bigger keyboard steps than the 0.1 s slider step.
   seek.addEventListener('keydown', (e) => {
     const jumps: Record<string, number> = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5, PageDown: -15, PageUp: 15 };
     if (e.key in jumps) { e.preventDefault(); seekTo(Number(seek.value) + jumps[e.key]!); }
@@ -82,7 +75,5 @@ function setup(root: HTMLElement) {
 }
 
 document.addEventListener('astro:page-load', () => document.querySelectorAll<HTMLElement>('[data-chart]').forEach(setup));
-// Switching key mode hides the other chart: stop whatever was playing.
 document.addEventListener('click', (e) => { if ((e.target as Element | null)?.closest('[data-keys-btn]')) pauseAll(); });
-// A removed <audio> can keep playing after a client-side page change, so stop everything first.
 document.addEventListener('astro:before-swap', () => pauseAll());

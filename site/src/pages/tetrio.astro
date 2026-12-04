@@ -3,7 +3,6 @@ import Page from '../layouts/Page.astro';
 import Ph from '../components/Ph.astro';
 import { stats, fmt, rank } from '../lib/stats';
 import { hasAsset } from '../lib/assets';
-// playlist: tetrio-1.mp4, tetrio-2.mp4, ... in order (site/scripts/encode-video.sh makes them)
 const clips: string[] = [];
 while (hasAsset(`video/tetrio-${clips.length + 1}.mp4`)) clips.push(`/video/tetrio-${clips.length + 1}.mp4`);
 const { tetrio } = stats;
@@ -14,7 +13,6 @@ const { tetrio } = stats;
     <p>Stacking since 2021.</p>
   </header>
 
-  <!-- gameplay clips play one after another, then round again; each loads only when its turn comes -->
   <div class:list={['tetrio', { 'has-video': clips.length > 0 }]}>
     {clips.length > 0 && (
       <div class="card video" data-tilt>
@@ -58,12 +56,10 @@ const { tetrio } = stats;
 </style>
 
 <script>
-  // The stat numbers roll up odometer-style when the page opens (no drop-in).
   import { gsap } from 'gsap';
   import { rollIn } from '../scripts/roll';
   import { reduced } from '../scripts/motion';
   document.addEventListener('astro:page-load', () => {
-    // gameplay clips: muted, play only while on screen, next clip when one ends; poster only for reduced motion
     const v = document.querySelector<HTMLVideoElement>('video[data-clips]');
     if (v && !reduced()) {
       const clips: string[] = JSON.parse(v.dataset.clips!);

@@ -1,6 +1,4 @@
 ---
-// Brand + UI icons. Brand paths come from simple-icons (CC0). LinkedIn isn't in simple-icons,
-// so it's a plain "in" badge; email is a hand-drawn envelope.
 import { siGithub, siInstagram, siFacebook, siOsu, siDiscord } from 'simple-icons';
 
 type Name = 'github' | 'linkedin' | 'instagram' | 'facebook' | 'email' | 'osu' | 'osu-taiko' | 'osu-mania' | 'discord' | 'tetrio';
@@ -10,7 +8,7 @@ const brand: Partial<Record<Name, string>> = {
   github: siGithub.path, instagram: siInstagram.path, facebook: siFacebook.path, osu: siOsu.path, discord: siDiscord.path,
 };
 const path = brand[name];
-const mode = name === 'osu-taiko' || name === 'osu-mania'; // osu! mode logos: white PNGs in assets/icons, tinted via mask
+const mode = name === 'osu-taiko' || name === 'osu-mania';
 ---
 {mode ? (
   <span class:list={['icon', cls]} style={`display:inline-block;width:${size}px;height:${size}px;background:currentColor;-webkit-mask:url(/icons/${name}.png) center/contain no-repeat;mask:url(/icons/${name}.png) center/contain no-repeat`} aria-hidden="true"></span>
@@ -26,7 +24,7 @@ const mode = name === 'osu-taiko' || name === 'osu-mania'; // osu! mode logos: w
   {name === 'email' && (
     <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7" />
   )}
-  {name === 'tetrio' && ( // the T tetromino
+  {name === 'tetrio' && (
     <>
       <rect x="1" y="4" width="6.4" height="6.4" rx="1.3" /><rect x="8.8" y="4" width="6.4" height="6.4" rx="1.3" /><rect x="16.6" y="4" width="6.4" height="6.4" rx="1.3" />
       <rect x="8.8" y="11.8" width="6.4" height="6.4" rx="1.3" />

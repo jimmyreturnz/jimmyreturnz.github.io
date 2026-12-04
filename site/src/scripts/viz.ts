@@ -1,5 +1,3 @@
-// Visualizers: the Lobby's floor histogram (SVG bars) and the faint header bar (canvas). One shared rAF loop that
-// only runs while something is on screen. Bars follow the real music, and sink out of sight when nothing plays.
 import { levels } from './audio';
 import { reduced } from './motion';
 
@@ -14,7 +12,6 @@ function loop(now: number) {
 const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
 document.addEventListener('visibilitychange', kick);
 
-// fast attack, slower fall: bars snap up on a hit and drop back
 const follow = (cur: number[], next: number[]) => next.map((v, i) => (cur[i] = v > (cur[i] ?? 0) ? v : (cur[i] ?? 0) * 0.84 + v * 0.16));
 
 export function floorHistogram(svg: SVGSVGElement): () => void {

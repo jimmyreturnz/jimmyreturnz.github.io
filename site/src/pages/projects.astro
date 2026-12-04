@@ -17,11 +17,9 @@ const tags = ['all', ...new Set(projects.flatMap((p) => p.tags))];
   <div class="projects">
     {projects.map((p) => (
       <article class="card proj" data-tilt data-tags={p.tags.join(',')}>
-        <!-- the result is the first thing to read on each card -->
         <div class={`cover bg-${p.cover}`}>
           {p.pinned && <span class="pin">★ PINNED</span>}
           {p.logo ? <img src={p.logo} alt="" class="mark" width="64" height="64" /> : <Vh name={p.icon} class="mark" />}
-          {/* Zen Dots has no ฿: draw it as its own B with a bar through it */}
           {p.outcome.value && <p class="win"><b>{p.outcome.value.split('฿').map((part, i) => <>{i > 0 && <span class="baht" role="img" aria-label="baht">B</span>}{part}</>)}</b><span>{p.outcome.text}</span></p>}
         </div>
         <div class="body">
@@ -53,7 +51,6 @@ const tags = ['all', ...new Set(projects.flatMap((p) => p.tags))];
   .proj[hidden]{display:none}
   .cover{position:relative;min-height:176px;border-bottom:var(--stroke) solid var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:44px 16px 14px;color:var(--on-pastel)}
   .cover :global(.mark){position:absolute;right:14px;top:12px;width:64px;color:#fff}
-  /* a project's own logo: white outline (four 2px drop-shadows) plus a soft shadow */
   .cover img.mark{height:auto;filter:drop-shadow(2px 0 #fff) drop-shadow(-2px 0 #fff) drop-shadow(0 2px #fff) drop-shadow(0 -2px #fff) drop-shadow(0 2px 3px color-mix(in srgb,var(--ink) 35%,transparent))}
   .pin{position:absolute;left:10px;top:10px;font:700 11px var(--hud);letter-spacing:.1em;background:var(--navy);color:var(--butter);border-radius:99px;padding:4px 10px}
   .win{position:relative;margin:0;display:flex;flex-direction:column;gap:4px;max-width:30ch}
@@ -79,13 +76,13 @@ const tags = ['all', ...new Set(projects.flatMap((p) => p.tags))];
     const cards = [...document.querySelectorAll<HTMLElement>('.proj')];
     const count = document.querySelector<HTMLElement>('[data-count]');
     if (!buttons.length) return;
-    const STAGGER = [0, 40, 70, 90]; // gaps shrink, so the group reads as one wave; later cards arrive with the last one
+    const STAGGER = [0, 40, 70, 90];
     const apply = (f: string, animate: boolean) => {
       buttons.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.filter === f)));
       const shown = cards.filter((c) => {
-        const on = f === 'all' || c.dataset.tags!.split(',').includes(f); // comma: tags can contain spaces ("open source")
-        c.getAnimations().forEach((a) => a.cancel()); // a fast second click restarts cleanly
-        c.hidden = !on; // a hidden card leaves the layout at once, so the rest move up together
+        const on = f === 'all' || c.dataset.tags!.split(',').includes(f);
+        c.getAnimations().forEach((a) => a.cancel());
+        c.hidden = !on;
         return on;
       });
       if (count) count.textContent = `Showing ${shown.length} project${shown.length === 1 ? '' : 's'}`;
@@ -96,7 +93,6 @@ const tags = ['all', ...new Set(projects.flatMap((p) => p.tags))];
         { duration: r ? 150 : 220, delay: r ? 0 : STAGGER[Math.min(i, 3)], easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' },
       ));
     };
-    // the filter lives in the URL (?tag=work), so a filtered view can be linked and survives a reload
     const fromUrl = new URLSearchParams(location.search).get('tag');
     if (fromUrl && buttons.some((b) => b.dataset.filter === fromUrl)) apply(fromUrl, false);
     buttons.forEach((b) => b.addEventListener('click', () => {

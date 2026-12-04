@@ -1,10 +1,3 @@
-// Message Board API (Hono on Cloudflare Workers, data in D1). See schema.sql and README.md.
-//   GET  /messages?page=1            messages, newest first, 20 a page
-//   POST /messages {name, message, token}   a new message, public straight away once it passes the checks (owner, 2026-11-23);
-//                                           60 s cooldown per visitor; returns an edit key only the sender's browser keeps
-//   PUT  /messages/:id {message, key}       edit your own message (no cooldown, same checks)
-//   POST /admin/messages/:id/link {link?}   attach or clear a profile link   (Authorization: Bearer ADMIN_TOKEN)
-//   DELETE /admin/messages/:id                                               (same)
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { bearerAuth } from 'hono/bearer-auth';
@@ -21,19 +14,14 @@ const hmac = async (key: string, data: string) => {
   const k = await crypto.subtle.importKey('raw', enc.encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return [...new Uint8Array(await crypto.subtle.sign('HMAC', k, enc.encode(data)))].map((b) => b.toString(16).padStart(2, '0')).join('');
 };
-/** The visitor's fingerprint for today: HMAC of the IP under a key derived from the secret and today's date (UTC), so it can't be
- *  reversed or linked across days. The raw IP is never stored. */
 const visitorId = async (secret: string, ip: string) => hmac(await hmac(secret, new Date().toISOString().slice(0, 10)), ip);
 
-// flood guard for every route, keyed on the daily visitor fingerprint (never the raw IP); limits in wrangler.toml [[ratelimits]].
-// ponytail: per-visitor only; a botnet spreading over many IPs needs the Cloudflare WAF rate-limiting rule (api/README.md)
 app.use('*', async (c, next) => {
   if (c.req.method === 'OPTIONS') return next();
   const { success } = await c.env.RL.limit({ key: await visitorId(c.env.VISITOR_SECRET, c.req.header('CF-Connecting-IP') ?? '0.0.0.0') });
   if (!success) return c.json({ error: 'Too many requests. Please slow down a little.' }, 429);
   await next();
 });
-// real requests are a few hundred bytes; refuse big bodies before parsing them
 app.use('*', bodyLimit({ maxSize: 8 * 1024, onError: (c) => c.json({ error: 'That request is too large.' }, 413) }));
 
 const sha256 = async (s: string) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(s)))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -49,7 +37,7 @@ app.get('/messages', async (c) => {
   const page = Math.max(1, Math.min(1000, Number(c.req.query('page')) || 1));
   const { results } = await c.env.DB.prepare('SELECT id, name, body, link, created_at, edited_at FROM messages WHERE status = ? ORDER BY created_at DESC LIMIT ? OFFSET ?')
     .bind('approved', PAGE_SIZE + 1, (page - 1) * PAGE_SIZE).all();
-  c.header('Cache-Control', 'public, max-age=5'); // new messages show up for everyone within a few seconds
+  c.header('Cache-Control', 'public, max-age=5');
   return c.json({ items: results.slice(0, PAGE_SIZE), more: results.length > PAGE_SIZE });
 });
 
@@ -61,14 +49,11 @@ app.post('/messages', async (c) => {
   const ip = c.req.header('CF-Connecting-IP') ?? '0.0.0.0';
   if (!(await turnstileOk(c.env.TURNSTILE_SECRET, input.token, ip))) return c.json({ error: 'The spam check didn’t pass. Please try again.' }, 403);
   const visitor = await visitorId(c.env.VISITOR_SECRET, ip);
-  // spam filter: one message per visitor every 60 s
   const at = Date.now();
   const last = await c.env.DB.prepare('SELECT MAX(created_at) AS t FROM messages WHERE visitor = ?').bind(visitor).first<{ t: number | null }>();
   const wait = last?.t ? Math.ceil((last.t + COOLDOWN_MS - at) / 1000) : 0;
   if (wait > 0) return c.json({ error: `Please wait ${wait} s before sending another message.`, retryAfter: wait }, 429);
-  // the edit key goes back to the sender only; the database keeps its hash
   const key = `${crypto.randomUUID()}${crypto.randomUUID()}`.replaceAll('-', '');
-  // the cooldown is checked again inside the insert itself, so two requests sent at once can't both get through
   const row = await c.env.DB.prepare('INSERT INTO messages (name, body, status, visitor, edit_hash, created_at) SELECT ?, ?, ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM messages WHERE visitor = ? AND created_at > ?) RETURNING id')
     .bind(msg.name, msg.body, 'approved', visitor, await sha256(key), at, visitor, at - COOLDOWN_MS).first<{ id: number }>();
   if (!row) return c.json({ error: 'Please wait a moment before sending another message.', retryAfter: COOLDOWN_MS / 1000 }, 429);
@@ -84,19 +69,16 @@ app.put('/messages/:id', async (c) => {
   const msg = checkMessage({ name: row.name, message: input.message });
   if (!msg.ok) return c.json({ error: msg.error }, 400);
   const at = Date.now();
-  // one edit every 10 s per message, so a held edit key can't be used to churn the board
   const r = await c.env.DB.prepare('UPDATE messages SET body = ?, edited_at = ? WHERE id = ? AND (edited_at IS NULL OR edited_at < ?)').bind(msg.body, at, id, at - EDIT_COOLDOWN_MS).run();
   if (!r.meta.changes) return c.json({ error: 'Please wait a few seconds before editing again.', retryAfter: EDIT_COOLDOWN_MS / 1000 }, 429);
   return c.json({ id, body: msg.body, edited_at: at });
 });
 
-// a short or missing ADMIN_TOKEN locks the inbox instead of leaving it guessable; compared in constant time
 app.use('/admin/*', bearerAuth({ verifyToken: async (t, c) => {
   const want = enc.encode((c.env as Env).ADMIN_TOKEN ?? ''), got = enc.encode(t);
   return want.length >= 32 && got.length === want.length && crypto.subtle.timingSafeEqual(got, want);
 } }));
 
-// the inbox: the latest 100, uncached
 app.get('/admin/messages', async (c) => {
   const { results } = await c.env.DB.prepare('SELECT id, name, body, link, created_at, edited_at FROM messages ORDER BY created_at DESC LIMIT 100').all();
   return c.json({ items: results });

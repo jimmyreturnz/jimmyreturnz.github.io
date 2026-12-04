@@ -1,8 +1,6 @@
-// 3D tilt + glare on [data-tilt] cards: follows a mouse or pen (phones get none, no gyro), off with reduced motion.
-// One delegated listener on document, so it keeps working across page changes without re-init.
 import { reduced } from './motion';
 
-const MAX = 5; // degrees at the card's edge
+const MAX = 5;
 const fine = matchMedia('(hover: hover) and (pointer: fine)');
 let cur: HTMLElement | null = null, raf = 0, px = 0, py = 0;
 
@@ -26,5 +24,4 @@ document.addEventListener('pointermove', (e) => {
   });
 }, { passive: true });
 
-// pointer left the window: let the card settle back
 document.documentElement.addEventListener('pointerleave', () => { if (cur) reset(cur); cur = null; });

@@ -1,4 +1,3 @@
-// /llms.txt: a plain-text summary for AI search tools, built from the same data as the pages.
 import { profile, projects, timeline } from '../data/site';
 import { pages } from '../data/pages';
 

@@ -7,7 +7,6 @@ import KeySwitch from './KeySwitch.astro';
 
 const { osu, tetrio } = stats;
 const gh = stats.github;
-// GitHub contribution graph per year (fetched at build): one square a day, weeks as columns, Sunday on top.
 const dayLabel = (n: number, d: Date) => `${n} contribution${n === 1 ? '' : 's'} on ${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}`;
 const years = Object.entries(gh.years ?? {}).filter(([, y]) => y.total > 0).sort((a, b) => Number(b[0]) - Number(a[0]))
   .map(([year, y]) => {
@@ -127,11 +126,9 @@ const tabs: { id: string; label: string; icon: 'github' | 'osu-taiko' | 'osu-man
   .stats[hidden]{display:none}
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;padding:12px 16px}
   .stat{border:2px solid var(--ink);border-radius:12px;padding:9px 10px;background:var(--sunk);min-width:0}
-  /* the number scales with its own tile, so a 5-digit value with # and a comma ("#12,345") stays on one line */
   .stat{container-type:inline-size;min-width:0}
   .stat b{display:block;font:700 clamp(13px,14cqi,22px)/1.15 var(--hud);white-space:nowrap}
   .stat small{font-size:12px;color:var(--muted);font-weight:700}
-  /* every panel sits in the same grid cell, so the card is always as tall as the tallest tab and never jumps */
   .panels{display:grid}
   .panel{grid-area:1/1;display:flex;flex-direction:column;min-width:0}
   .panel[hidden]{display:flex;visibility:hidden}
@@ -145,8 +142,7 @@ const tabs: { id: string; label: string; icon: 'github' | 'osu-taiko' | 'osu-man
   .hm[hidden]{display:none}
   .hm{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);grid-auto-columns:1fr;gap:2px;margin:6px 0 4px}
   .hm i,.hm-legend i{display:block;aspect-ratio:1;border-radius:2px;min-width:0}
-  /* pink gradient: the more contributions, the deeper the pink */
-  .l0{background:color-mix(in srgb,var(--ink) 9%,var(--paper))} /* plain fills, no outlines: every square reads the same size */
+  .l0{background:color-mix(in srgb,var(--ink) 9%,var(--paper))}
   .l1{background:color-mix(in srgb,var(--pink) 25%,var(--paper))}
   .l2{background:color-mix(in srgb,var(--pink) 50%,var(--paper))}
   .l3{background:color-mix(in srgb,var(--pink) 75%,var(--paper))}
@@ -166,7 +162,6 @@ const tabs: { id: string; label: string; icon: 'github' | 'osu-taiko' | 'osu-man
   import { reduced } from '../scripts/motion';
   import { rollTo, watchRolls } from '../scripts/roll';
   document.addEventListener('astro:page-load', () => watchRolls());
-  // Year switch for the GitHub heatmap: shows that year's grid and updates the numbers.
   document.addEventListener('astro:page-load', () => document.querySelectorAll<HTMLElement>('[data-heat]').forEach((heat) => {
     const root = heat.closest<HTMLElement>('.panel')!;
     heat.querySelectorAll<HTMLButtonElement>('.years [data-year]').forEach((b) => b.addEventListener('click', () => {
@@ -174,7 +169,6 @@ const tabs: { id: string; label: string; icon: 'github' | 'osu-taiko' | 'osu-man
       heat.querySelectorAll<HTMLElement>('.hm').forEach((g) => { g.hidden = g.dataset.year !== b.dataset.year; });
       const g = heat.querySelector<HTMLElement>(`.hm[data-year="${b.dataset.year}"]`)!, n = (v?: string) => Number(v ?? 0).toLocaleString('en-US');
       rollTo(heat.querySelector<HTMLElement>('[data-heat-total]')!, n(g.dataset.total));
-      // one cheap tween on the whole grid (a wipe from the left), not hundreds of per-square tweens
       if (!reduced()) gsap.fromTo(g, { clipPath: 'inset(0 100% 0 0)', opacity: 0.4 }, { clipPath: 'inset(0 0% 0 0)', opacity: 1, duration: 0.55, ease: 'power2.out', overwrite: true, clearProps: 'clipPath,opacity' });
       const tile = root.querySelector<HTMLElement>('[data-gh-total]');
       if (tile) rollTo(tile, n(g.dataset.total));

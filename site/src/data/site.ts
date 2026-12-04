@@ -1,5 +1,3 @@
-// All page content in one place. `null` = not known yet; the page shows a striped placeholder.
-// Later this moves into Sveltia CMS collections (see docs/FEATURES.md).
 
 export const profile = {
   handle: 'jimmyreturnz',
@@ -21,14 +19,12 @@ export const profile = {
     github: 'https://github.com/jimmyreturnz',
     linkedin: 'https://www.linkedin.com/in/apiwat-kongsawat-a57805227' as string | null,
     instagram: 'https://www.instagram.com/jimmyreturnz/' as string | null,
-    discord: 'https://discord.com/users/240829609879273472' as string | null, // @jimmyreturnz
+    discord: 'https://discord.com/users/240829609879273472' as string | null,
     facebook: 'https://www.facebook.com/jimmyreturnz' as string | null,
-    /** Paste a SoundCloud playlist or track URL to show the embedded player. */
     soundcloud: null as string | null,
   },
 };
 
-/** Stats Card numbers for osu! and TETR.IO come from stats.json (scripts/fetch-stats.ts). */
 export const github = {
   url: 'https://github.com/jimmyreturnz',
   publicRepos: 8,
@@ -41,7 +37,6 @@ export type Project = {
   title: string;
   pinned?: boolean;
   tags: ('data' | 'dev' | 'work' | 'open source')[];
-  /** one plain sentence: what it does, for whom */
   summary: string;
   outcome: { value: string | null; text: string | null };
   stack: string | null;
@@ -49,8 +44,8 @@ export type Project = {
   link: { label: string; href: string } | null;
   note?: string;
   cover: 'sky' | 'mint' | 'pink' | 'lav' | 'butter';
-  icon: string; // vectorheart symbol id
-  logo?: string; // the project's own logo (shown instead of the icon)
+  icon: string;
+  logo?: string;
 };
 
 export const projects: Project[] = [
@@ -62,7 +57,6 @@ export const projects: Project[] = [
     summary: 'Fine-tuned an OCR model (PaddleOCR PP-OCRv6) for internally developed software to verify the completeness of hand-stamped transmission indices.',
     outcome: { value: '≥ ฿500k', text: 'saved compared with buying a dedicated vision system' },
     stack: 'Python · PaddleOCR (PP-OCRv6) · OPC UA / PLC', role: 'Data Scientist intern, BMW Group', link: null, note: 'code private' },
-  // download and star counts as of 2026-11-22 (GitHub releases)
   { title: 'KatsuDon Editor', pinned: true, tags: ['dev', 'open source'], cover: 'butter', icon: 'vh-chevrons', logo: '/projects/katsudon-logo.svg',
     summary: 'An external osu!taiko editor that arranges notes into shapes and handles complex speed alterations, making gimmick map creation a more comfortable experience for mappers.',
     outcome: { value: '258', text: 'downloads and 12 stars on GitHub' },
@@ -70,26 +64,22 @@ export const projects: Project[] = [
     link: { label: 'GitHub ↗', href: 'https://github.com/jimmyreturnz/KatsuDonEditor' } },
 ];
 
-// Only skills the owner has used in real work and can defend in an interview (reviewed 2026-11-22). "Learning" = understood, not yet used for real.
 export const skills: { group: string; items: string[] }[] = [
   { group: 'Data & ML', items: ['Python', 'pandas', 'Machine learning (classical)', 'SQL', 'Statistics', 'Exploratory data analysis', 'OCR (fine-tuned PaddleOCR)', 'Web scraping'] },
   { group: 'Apps & tools', items: ['Packaging & releases (PyInstaller)', 'Automation (Python + SMTP)', 'Git / GitHub', 'HTML / CSS'] },
   { group: 'Learning', items: ['Deep learning (PyTorch)', 'LLM APIs & prompting', 'RAG (retrieval-augmented generation)', 'AI agents & tool use', 'LLM evaluation', 'Model deployment & MLOps'] },
 ];
 
-/** osu!lazer mania: a note's fall time to the hit line is MANIA_MAX_TIME_RANGE / scroll speed (ms). */
 export const MANIA_MAX_TIME_RANGE = 11485;
 export const maniaScrollSpeed = { '4k': 29, '7k': 32 } as const;
 export const maniaScrollTimeMs = (speed: number) => Math.round(MANIA_MAX_TIME_RANGE / speed);
 
 export const camelliaUrl = 'https://cametek.jp/';
 
-/** Background music (Portfolio header). Title format: original artist - song title. Arranger is credited separately. */
 export const bgm = {
   file: '/audio/ZUN-Pure_Furies.m4a', lufs: -14.2,
   artist: 'ZUN', title: 'Pure Furies ~ Whereabouts of the Heart', game: 'Touhou 15: Legacy of Lunatic Kingdom',
   arranger: 'Nnwt', arrangementUrl: 'https://www.youtube.com/watch?v=dSnTgNsFi1I',
-  /** Nnwt's description offers the MP3/MIDI/PDF for download and says to change it freely; keep that link if anyone asks. */
   note: 'piano arrangement, shared by the arranger with the MP3 download',
 };
 
@@ -99,15 +89,11 @@ export type Chart = {
   keyMode?: '4k' | '7k';
   artist: string; artistLatin: string; title: string; album: string | null;
   mapper: string; ownMap: boolean; permission: string | null;
-  /** where to hear/buy the song, when it is not the artist's main site */
   songUrl?: string;
   beatmapUrl: string; difficulty: string; stars: number; bpm: number; lengthSec: number;
   keys: string; scrollSpeed?: number;
-  /** base name in assets/audio/ (expects .m4a and/or .opus) */
   audio: string;
-  /** integrated loudness of the song file in LUFS (measured with ffmpeg ebur128); the player turns it down to the site's target */
   lufs: number;
-  /** file name in assets/charts/ */
   osu: string;
 };
 
@@ -126,7 +112,6 @@ export const charts: Record<'taiko' | 'mania4k' | 'mania7k', Chart> = {
     artist: 'かめりあ', artistLatin: 'Camellia', title: 'Quaoar', album: null,
     mapper: 'jimmyreturnz', ownMap: true, permission: null,
     songUrl: 'https://www.youtube.com/watch?v=yjQmZBvi3WE',
-    // Beatmapset 1203155 has [4K] To the star (2857557), [4K] Insane (3269223) and [18K] komi im sorry (3579522).
     beatmapUrl: 'https://osu.ppy.sh/beatmapsets/1203155#mania/2857557',
     difficulty: '[4K] To the star', stars: 5.43, bpm: 174, lengthSec: 275,
     keys: 'C V , .', scrollSpeed: maniaScrollSpeed['4k'], audio: 'Camellia-Quaoar', lufs: -8.2, osu: 'quaoar-4k.osu',
@@ -148,7 +133,6 @@ export const setups: { group: string; items: { label: string; value: string | nu
   { group: 'TETR.IO', items: [{ label: 'Handling', value: 'DAS 4.2 · ARR 0 · DCD 0.1 · SDF ∞' }] },
 ];
 
-/** Dates are 'YYYY-MM' (inclusive months); `to: null` = still going. Source: the owner's LinkedIn + own words. `lane` = row on the ruler. */
 export type Moment = { what: string; short: string; where: string; blurb?: string; from: string; to: string | null; expected?: boolean; lane: 0 | 1 | 2; highlight?: boolean };
 export const timeline: Moment[] = [
   { what: 'Triam Udom Suksa Pattanakarn School', short: 'Triam Udom Suksa Pattanakarn', where: 'High school · Intensive English + Science and Mathematics Program', from: '2017-05', to: '2023-02', lane: 0 },
@@ -158,13 +142,10 @@ export const timeline: Moment[] = [
   { what: 'Data Scientist (Internship)', short: 'BMW Group', where: 'BMW Group · Rayong, Thailand · Production team of BMW Parts Manufacturing', from: '2026-06', to: null, lane: 2 },
 ];
 
-// Shoutouts (owner's list, 2026-11-23): names exactly as the owner typed them, each group sorted A–Z ignoring case.
-type Person = { name: string; link: string | null; tint?: string }; // tint: a CSS colour that overrides the group's
+type Person = { name: string; link: string | null; tint?: string };
 const az = (list: Person[]) => list.sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base', numeric: true }));
 const osu = (name: string): Person => ({ name, link: `https://osu.ppy.sh/users/${encodeURIComponent(name)}` });
-// TETR.IO profile URLs use the lowercase username; `id` covers names typed differently from the account (checked 2026-11-23)
 const tetrio = (name: string, id = name.toLowerCase()): Person => ({ name, link: `https://ch.tetr.io/u/${encodeURIComponent(id)}` });
-// group tints (owner, 2026-11-23): people and mentors blue, osu! pink, TETR.IO purple; Penumbra (SGR) a pinker pink than osu!
 export const shoutouts: { group: string; tint: 'sky' | 'pink' | 'lav'; people: Person[]; note?: string }[] = [
   { group: 'My mentors at BMW Parts Manufacturing', tint: 'sky', people: [{ name: 'K. Surachai', link: null }, { name: 'K. Nerannit', link: null }],
     note: 'They always helped and supported me during my 6-month internship, and I learned a lot from them.' },

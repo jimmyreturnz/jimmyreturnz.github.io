@@ -1,6 +1,3 @@
-/* Provisional font set (see docs/FEATURES.md). Audiowide, Krona One, Exo 2 and other Orbitron weights
-   are on disk but not loaded until the final font decision. Japanese lives in fonts-jp.css. */
-/* zen-dots-latin-400-normal */
 @font-face {
   font-family: 'Zen Dots';
   font-style: normal;
@@ -8,7 +5,6 @@
   font-weight: 400;
   src: url(./zen-dots/zen-dots-latin-400-normal.woff2) format("woff2");
 }
-/* orbitron-latin-700-normal */
 @font-face {
   font-family: 'Orbitron';
   font-style: normal;
@@ -16,7 +12,6 @@
   font-weight: 700;
   src: url(./orbitron/orbitron-latin-700-normal.woff2) format("woff2");
 }
-/* comfortaa-latin-400-normal */
 @font-face {
   font-family: 'Comfortaa';
   font-style: normal;
@@ -24,7 +19,6 @@
   font-weight: 400;
   src: url(./comfortaa/comfortaa-latin-400-normal.woff2) format("woff2");
 }
-/* comfortaa-latin-700-normal */
 @font-face {
   font-family: 'Comfortaa';
   font-style: normal;
@@ -32,7 +26,6 @@
   font-weight: 700;
   src: url(./comfortaa/comfortaa-latin-700-normal.woff2) format("woff2");
 }
-/* monoton-latin-400-normal */
 @font-face {
   font-family: 'Monoton';
   font-style: normal;
@@ -40,7 +33,6 @@
   font-weight: 400;
   src: url(./monoton/monoton-latin-400-normal.woff2) format("woff2");
 }
-/* Press Start 2P (OFL, see press-start-2p/PressStart2P-OFL.txt): Intro and Lobby window title bars only. Placeholder; the owner may swap it. */
 @font-face {
   font-family: 'Press Start 2P';
   font-style: normal;
@@ -49,6 +41,5 @@
   src: url(./press-start-2p/PressStart2P-Regular.ttf) format("truetype");
 }
 
-/* Mali (SIL OFL 1.1, Cadson Demak): Thai glyphs for the Message Board. Thai subset only; Latin text keeps Comfortaa. */
 @font-face{font-family:'Mali';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/mali/mali-thai-400-normal.woff2) format('woff2');unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;}
 @font-face{font-family:'Mali';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/mali/mali-thai-700-normal.woff2) format('woff2');unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;}

@@ -1,13 +1,12 @@
 ---
-// My TETR.IO controls drawn on a full-size keyboard (Keychron K10): main block plus the arrow cluster, mapped keys coloured by action.
 type Act = 'move' | 'sd' | 'cw' | 'ccw' | 'flip' | 'hold' | 'hard';
 const ACTIONS: Record<Act, { label: string; short: string }> = {
   move: { label: 'Move left / right', short: 'move' }, sd: { label: 'Soft drop', short: 'SD' }, cw: { label: 'Rotate clockwise', short: 'CW' },
   ccw: { label: 'Rotate counter-clockwise', short: 'CCW' }, flip: { label: 'Rotate 180°', short: '180°' }, hold: { label: 'Hold', short: 'hold' }, hard: { label: 'Hard drop', short: 'hard drop' },
 };
 const MAP: Record<string, Act> = { '←': 'move', '→': 'move', '↓': 'sd', '↑': 'cw', D: 'ccw', S: 'flip', 'L Shift': 'hold', Space: 'hard' };
-type K = [string, number?]; // [label, width in key units]
-const sp = (w: number): K => ['', -w]; // a gap
+type K = [string, number?];
+const sp = (w: number): K => ['', -w];
 const rows: K[][] = [
   [['Tab', 1.5], ...'QWERTYUIOP[]'.split('').map((c): K => [c]), ['\\', 1.5]],
   [['Caps', 1.75], ...'ASDFGHJKL;\''.split('').map((c): K => [c]), ['Enter', 2.25]],

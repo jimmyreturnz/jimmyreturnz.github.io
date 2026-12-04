@@ -1,9 +1,3 @@
-// Fetches Stats Card data at build time (runs before `astro build`; a daily job rebuilds the site).
-// - TETR.IO: public API, no key.
-// - osu!: uses API v2 when OSU_CLIENT_ID + OSU_CLIENT_SECRET are set (client-credentials app from
-//   https://osu.ppy.sh/home/account/edit#oauth). Otherwise reads the public profile pages
-//   (osu.ppy.sh/users/<id>/<mode>), whose embedded data has the same shape. One request per mode per build.
-// Writes src/data/stats.json (committed as the fallback snapshot) and avatars to ../assets/stats/.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const OSU_USER_ID = 11306153;
@@ -16,19 +10,15 @@ type Rank = number | null;
 export type OsuMode = {
   globalRank: Rank; countryRank: Rank; pp: number | null; accuracy: number | null;
   playCount: number | null; playTimeHours: number | null; level: number | null;
-  /** best global rank ever (osu! only keeps this per mode, so mania's covers 4K and 7K together) */
   peakRank: Rank;
   fourK?: OsuVariant;
   sevenK?: OsuVariant;
 };
 export type OsuVariant = { globalRank: Rank; countryRank: Rank; pp: number | null };
-/** One calendar year of the GitHub contribution graph. levels = one digit 0-4 per day, counts = comma list per day, from = first day. */
 export type GhYear = { total: number; from: string; levels: string; counts: string };
 export type Github = {
   fetchedAt: string | null; publicRepos: number | null; followers: number | null;
-  /** by year; the public contribution graph, so public activity only */
   years: Record<string, GhYear>;
-  /** top languages by bytes across the public, non-fork repos (shares sum to 100) */
   languages: { name: string; share: number }[];
 };
 export type Stats = {
@@ -72,7 +62,6 @@ async function saveImage(url: string, name: string): Promise<string | null> {
   }
 }
 
-/** TETR.IO level from XP (community formula; TETR.IO doesn't expose level directly). */
 const tetrioLevel = (xp: number) => Math.pow(xp / 500, 0.6) + xp / (5000 + Math.max(0, xp - 4_000_000) / 5000) + 1;
 
 async function fetchTetrio(prev: Stats['tetrio']): Promise<Stats['tetrio']> {
@@ -99,7 +88,6 @@ async function fetchTetrio(prev: Stats['tetrio']): Promise<Stats['tetrio']> {
   };
 }
 
-/** Map an osu! `statistics` object (same shape from the API and from the profile page). */
 function osuMode(s: any, mode: 'taiko' | 'mania', peak?: number | null): OsuMode {
   s = s ?? {};
   const out: OsuMode = {
@@ -122,7 +110,6 @@ function osuMode(s: any, mode: 'taiko' | 'mania', peak?: number | null): OsuMode
   return out;
 }
 
-/** Public profile page: the user object is embedded as HTML-escaped JSON in `data-initial-data`. */
 async function osuProfilePage(mode: 'taiko' | 'mania'): Promise<any> {
   const res = await fetch(`https://osu.ppy.sh/users/${OSU_USER_ID}/${mode}`, { headers: { 'User-Agent': UA, Accept: 'text/html' } });
   if (!res.ok) throw new Error(`profile page ${mode} → HTTP ${res.status}`);
@@ -159,7 +146,6 @@ const pack = (days: { date: string; level: number; count: number }[]) => ({
   from: days[0]!.date, levels: days.map((d) => d.level).join(''), counts: days.map((d) => d.count).join(','),
 });
 
-/** Public data only (owner's rule): the public contribution graph (HTML fragment: <td data-date data-level>, counts in <tool-tip for=id>). */
 async function ghYearPublic(year: number): Promise<GhYear> {
   const res = await fetch(`https://github.com/users/${GITHUB_USER}/contributions?from=${year}-01-01&to=${year}-12-31`, { headers: { 'User-Agent': UA, Accept: 'text/html' } });
   if (!res.ok) throw new Error(`contributions ${year} → HTTP ${res.status}`);
@@ -181,7 +167,6 @@ async function fetchGithub(prev: Github): Promise<Github> {
     try { years[y] = await ghYearPublic(y); }
     catch (e) { console.warn(`  GitHub ${y}: ${(e as Error).message}`); }
   }
-  // languages: public, non-fork repos only
   const bytes: Record<string, number> = {};
   try {
     const repos = (await getJson(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&type=owner`)) as { name: string; fork: boolean }[];
@@ -197,7 +182,7 @@ async function fetchGithub(prev: Github): Promise<Github> {
 
 async function main() {
   let prev: Stats = empty;
-  try { prev = { ...empty, ...JSON.parse(await readFile(OUT, 'utf8')) }; } catch { /* first run */ }
+  try { prev = { ...empty, ...JSON.parse(await readFile(OUT, 'utf8')) }; } catch { }
   const next: Stats = { ...prev };
   try { next.tetrio = await fetchTetrio(prev.tetrio); console.log('  TETR.IO: ok'); }
   catch (e) { console.warn(`  TETR.IO failed, keeping last known: ${(e as Error).message}`); }

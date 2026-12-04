@@ -1,6 +1,4 @@
 ---
-// Sound on/off. Adapted from Uiverse.io by vinodjangid07 ("average-jellyfish-29", MIT, © 2023 Uiverse.io):
-// recoloured to the pastel theme and turned into a real <button aria-pressed> so it works with keyboard + screen readers.
 ---
 <button class="sound" type="button" aria-pressed="false" data-setting="sound" title="Sound">
   <span class="sr-only">Sound</span>
@@ -28,7 +26,6 @@
   svg{width:18px;height:18px}
   path{fill:#1f1e33;stroke:#1f1e33;stroke-width:5;stroke-linejoin:round}
   .waves,.x{fill:none;stroke-linecap:round}
-  /* off (default) shows the muted speaker */
   .speaker{opacity:0} .mute{opacity:1}
   .sound[aria-pressed="true"] .speaker{opacity:1}
   .sound[aria-pressed="true"] .mute{opacity:0}

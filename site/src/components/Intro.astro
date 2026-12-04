@@ -1,6 +1,4 @@
 ---
-// The Intro (docs/FEATURES.md, design-mocks/intro-storyboard.html): hold the power button → ripples → boot with a
-// glitch → on to the Lobby (/lobby/). Plays on every visit to /; Base.astro switches it on before the first paint.
 import Vh from './Vh.astro';
 import { profile } from '../data/site';
 import rawStats from '../data/stats.json';
@@ -47,7 +45,6 @@ const avatar = (rawStats as { osu?: { avatar?: string | null } }).osu?.avatar;
   .intro .pbtn{border-radius:50%;border:0;background:none;padding:0;cursor:pointer;width:min(34vw,150px);aspect-ratio:1;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
   .intro .pbtn svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 calc(14px + var(--hold,0) * 34px) color-mix(in srgb,#ff7baf calc(55% + var(--hold,0) * 45%),transparent))}
   .intro::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(circle at 50% 50%,transparent calc(75% - var(--hold,0) * 45%),#ff7baf calc(130% - var(--hold,0) * 30%));opacity:calc(var(--hold,0) * .55)}
-  /* the breathing ring is drawn in the same SVG as the button, so it is exactly concentric; the browser's own focus outline is replaced by it */
   .intro .pbtn:focus,.intro .pbtn:focus-visible{outline:none;animation:none}
   .intro .breathe{fill:none;stroke:#ff7baf;stroke-width:2;transform-box:view-box;transform-origin:60px 60px;animation:intro-breathe 2.4s ease-in-out infinite}
   @keyframes intro-breathe{0%,100%{transform:scale(1);opacity:.35}50%{transform:scale(1.12);opacity:.8}}

@@ -6,9 +6,8 @@ import { bgm, profile } from '../data/site';
 import { stats } from '../lib/stats';
 import sprite from '../../../assets/vectorheart/vectorheart.svg?raw';
 
-interface Props { title: string; description?: string; jp?: boolean /* page shows Japanese text: load the JP font */; noindex?: boolean /* private page: keep out of search */ }
+interface Props { title: string; description?: string; jp?: boolean ; noindex?: boolean }
 const { jp = false, noindex = false, title, description ='Apiwat Kongsawat (Jimmy, jimmyreturnz) is a Data Scientist & Developer in Bangkok, a data science intern at BMW Group, and an osu!taiko, osu!mania and TETR.IO player.' } = Astro.props;
-// Absolute URLs need the deployed address: set SITE_URL at build time (astro.config.mjs). Without it, these tags are left out.
 const site = Astro.site;
 const canonical = site && new URL(Astro.url.pathname, site).href;
 const ogImage = site ? new URL('/og.png', site).href : '/og.png';
@@ -27,7 +26,6 @@ const person = {
 <html lang="en" data-theme="light">
   <head>
     <script is:inline>
-      // the Intro covers the main address from the first paint, on every visit
       if (location.pathname === '/') document.documentElement.dataset.intro = 'on';
     </script>
     <meta charset="utf-8" />
@@ -47,18 +45,15 @@ const person = {
     <link rel="icon" type="image/jpeg" href="/stats/osu-avatar.jpg" />
     <link rel="preload" href="/fonts/zen-dots/zen-dots-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/fonts/fonts.css" />
-    <!-- Japanese glyphs: a big @font-face list (~60 KB), only on pages with Japanese text, without blocking the first paint -->
     {jp && <link rel="stylesheet" href="/fonts/fonts-jp.css" media="print" onload="this.media='all'" />}
-    <!-- apply saved theme before first paint to avoid a flash -->
     <script is:inline>
       try {
         const r = document.documentElement;
-        r.dataset.motion = 'full'; // default even if storage throws below
+        r.dataset.motion = 'full';
         if (localStorage.getItem('jr.theme') === 'dark') r.dataset.theme = 'dark';
         r.dataset.motion = (localStorage.getItem('jr.motion') === 'system' && !location.search.includes('motion=full')) || location.search.includes('motion=system') ? 'system' : 'full';
       } catch {}
     </script>
-    <!-- client-side page changes: pages animate into each other and the header/BGM persists -->
     <ClientRouter fallback="swap" />
   </head>
   <body>

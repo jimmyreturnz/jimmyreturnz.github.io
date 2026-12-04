@@ -14,7 +14,6 @@ import Page from '../layouts/Page.astro';
 
 <script>
   import { playOnce, SFX } from '../scripts/audio';
-  // the error sound as the page opens (also after a client-side page change); never later on a click, and leaving stops it
   document.addEventListener('astro:page-load', () => {
     if (!document.querySelector('[data-miss]')) return;
     const stop = playOnce(SFX.error, { wait: false });
@@ -24,7 +23,6 @@ import Page from '../layouts/Page.astro';
 
 <style>
   .lane{position:relative;height:150px;margin:24px 0;border:var(--stroke) solid var(--ink);border-radius:var(--radius);background:var(--paper);overflow:hidden}
-  /* the note scrolls right to left (like osu!taiko) past the hit line on the left */
   .lane::after{content:'';position:absolute;left:56px;top:0;bottom:0;width:4px;background:var(--pink)}
   .note{position:absolute;right:-60px;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;background:var(--pink);border:var(--stroke) solid var(--ink);animation:note-pass 3.2s linear infinite}
   .miss{position:absolute;left:20px;top:50%;margin-top:-14px;font:700 22px var(--hud);color:var(--accent);opacity:0;animation:miss-pop 3.2s linear infinite}

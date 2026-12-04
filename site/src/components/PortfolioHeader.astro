@@ -50,16 +50,13 @@ const row = (label: string) => Array.from({ length: 8 }, () => label).join('  ·
   .sections .chip{flex:0 0 auto;min-width:108px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
   .sections .chip[aria-current="page"]{background:var(--ink);color:var(--bg)}
   @media (max-width:520px){
-    /* phones: pills size to their label, the row fades at the edges so it reads as scrollable, and snaps per pill */
     .sections{gap:5px;scroll-snap-type:x proximity;mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent)}
     .sections .chip{min-width:0;padding-inline:12px;scroll-snap-align:center}
   }
   @media (max-width:440px){ .menubtn{width:var(--ctl);padding:0} .menubtn .ml{display:none} }
 
-  /* full-screen menu: circle reveal from the button, one marquee row per page, hover tints the screen */
   .menu{position:fixed;inset:0;z-index:50;background:var(--tint,var(--bg));transition:background .35s;display:grid;align-content:center;padding:clamp(16px,4vw,48px);overflow:hidden}
   .menu[hidden]{display:none}
-  /* dark theme: the menu is dark until a row tints it pastel, so its text and lines go light then */
   :global(:root[data-theme="dark"]) .menu:not([style*="--tint"]){--navy:var(--ink)}
   .menu ul{list-style:none;margin:0;padding:0;display:grid;gap:clamp(6px,1.6vh,14px)}
   .menu a{position:relative;display:block;overflow:hidden;border-top:var(--stroke) solid var(--navy);padding:clamp(6px,1.4vh,14px) 0;text-decoration:none;color:var(--navy)}
@@ -68,7 +65,7 @@ const row = (label: string) => Array.from({ length: 8 }, () => label).join('  ·
   .menu li:nth-child(even) .mq{animation-direction:reverse}
   @keyframes mq{to{transform:translateX(-50%)}}
   .menu a:hover b,.menu a:focus-visible b{transform:translateX(14px)}
-  .mclose{position:absolute;right:clamp(16px,4vw,40px);top:16px;color:var(--navy);border-color:var(--navy);background:transparent} /* sits on the menu's own colour, so it follows the tint like the rows */
+  .mclose{position:absolute;right:clamp(16px,4vw,40px);top:16px;color:var(--navy);border-color:var(--navy);background:transparent}
 </style>
 
 <script>
@@ -81,12 +78,10 @@ const row = (label: string) => Array.from({ length: 8 }, () => label).join('  ·
   document.addEventListener('astro:page-load', () => {
     const top = document.querySelector<HTMLElement>('.top');
     if (!top) return;
-    // The header persists across page changes: refresh the current-page chip each time.
     const here = location.pathname.replace(/\/?$/, '/');
     document.querySelectorAll<HTMLAnchorElement>('[data-nav]').forEach((a) => {
       if (a.dataset.nav === here) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    // phones: the pill row scrolls, so bring the current page's pill into view
     const cur = top.querySelector<HTMLElement>('.sections [aria-current="page"]'), row = cur?.parentElement;
     if (cur && row && row.scrollWidth > row.clientWidth) row.scrollTo({ left: cur.offsetLeft - (row.clientWidth - cur.offsetWidth) / 2, behavior: 'instant' });
 
@@ -96,7 +91,6 @@ const row = (label: string) => Array.from({ length: 8 }, () => label).join('  ·
 
     if (!top.dataset.slim) { top.dataset.slim = '1'; addEventListener('scroll', () => top.classList.toggle('slim', scrollY > 140), { passive: true }); }
 
-    // ---- menu overlay ----
     const menu = document.querySelector<HTMLElement>('.menu')!, btn = top.querySelector<HTMLButtonElement>('[data-menu-btn]')!;
     if (btn.dataset.on) return;
     btn.dataset.on = '1';
@@ -107,7 +101,6 @@ const row = (label: string) => Array.from({ length: 8 }, () => label).join('  ·
       const { x, y } = center();
       btn.setAttribute('aria-expanded', 'false');
       if (reduced()) menu.hidden = true;
-      // the open tween clears its clip-path when done, so start from the full circle explicitly: the exact reverse of open()
       else gsap.fromTo(menu, { clipPath: `circle(${radius(x, y)}px at ${x}px ${y}px)` }, { clipPath: `circle(0px at ${x}px ${y}px)`, duration: 0.55, ease: 'power3.inOut', onComplete: () => { menu.hidden = true; gsap.set(menu, { clearProps: 'clipPath' }); } });
       if (focusBtn) btn.focus();
     };
@@ -122,17 +115,16 @@ const row = (label: string) => Array.from({ length: 8 }, () => label).join('  ·
     menu.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') close();
       if (e.key !== 'Tab') return;
-      const f = [...menu.querySelectorAll<HTMLElement>('a,button')], first = f[0]!, last = f[f.length - 1]!; // keep focus inside
+      const f = [...menu.querySelectorAll<HTMLElement>('a,button')], first = f[0]!, last = f[f.length - 1]!;
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
     menu.querySelectorAll<HTMLAnchorElement>('a[data-tint]').forEach((a) => {
       const tint = () => menu.style.setProperty('--tint', TINT[a.dataset.tint!] ?? '');
       a.addEventListener('pointerenter', tint); a.addEventListener('focus', tint);
-      // the menu stays up until the new page is in, so the Warp's wash covers the change instead of the menu blinking away first
       a.addEventListener('click', (e) => {
         const hide = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
-        if (a.dataset.nav === location.pathname.replace(/\/?$/, '/')) { e.preventDefault(); e.stopImmediatePropagation(); close(false); return; } // already here: the opening animation in reverse
+        if (a.dataset.nav === location.pathname.replace(/\/?$/, '/')) { e.preventDefault(); e.stopImmediatePropagation(); close(false); return; }
         document.addEventListener('astro:after-swap', hide, { once: true });
       });
     });

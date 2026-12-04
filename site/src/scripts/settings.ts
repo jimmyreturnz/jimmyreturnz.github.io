@@ -1,9 +1,7 @@
-// Theme (light default) and Sound preference, remembered per browser.
-// Uses event delegation so it keeps working across client-side page changes (Astro ClientRouter).
 type Key = 'theme' | 'sound';
 const store = {
   get(k: Key): string | null { try { return localStorage.getItem(`jr.${k}`); } catch { return null; } },
-  set(k: Key, v: string) { try { localStorage.setItem(`jr.${k}`, v); } catch { /* private mode */ } },
+  set(k: Key, v: string) { try { localStorage.setItem(`jr.${k}`, v); } catch { } },
 };
 import { reduced } from './motion';
 import { setSound, unlock } from './audio';
@@ -23,7 +21,6 @@ document.addEventListener('click', (e) => {
   if (t.matches('[data-theme-switch]')) {
     const flip = () => { store.set('theme', root.dataset.theme === 'dark' ? 'light' : 'dark'); syncControls(); };
     if (reduced() || !('startViewTransition' in document)) return flip();
-    // circular reveal growing out of the switch
     const r = t.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
     const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     root.dataset.vt = 'theme';
@@ -38,7 +35,6 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// The new page's <html> replaces ours on navigation, so re-apply before it paints.
 document.addEventListener('astro:after-swap', syncControls);
 document.addEventListener('astro:page-load', syncControls);
 document.addEventListener('jr:sound', syncControls);

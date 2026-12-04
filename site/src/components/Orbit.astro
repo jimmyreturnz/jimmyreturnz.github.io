@@ -1,6 +1,4 @@
 ---
-// Orbiting icons: hover, focus or tap the Lobby avatar and six glyph-only icons spring out and circle it.
-// osu! uses the official single-colour logo (brand guidelines, recoloured pink, unmodified shape); the others are our own simple drawings.
 const items = [
   { id: 'osu', label: 'osu!', href: '/rhythm/' },
   { id: 'tetrio', label: 'TETR.IO', href: '/tetrio/' },
@@ -65,11 +63,9 @@ const items = [
     gsap.ticker.add(tick);
     document.addEventListener('astro:before-swap', () => gsap.ticker.remove(tick), { once: true });
 
-    // Opens only when the mouse actually moves over the avatar (never because the cursor merely sits there, e.g. after the Intro),
-    // and closes only once the mouse leaves the whole orbit circle, so every icon can be hovered.
     const near = (e: PointerEvent) => { const r = avatar.getBoundingClientRect(); return Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)) <= R() + 40; };
     const onMove = (e: PointerEvent) => { if (e.pointerType === 'mouse' && open && !near(e)) toggle(false); };
-    const onOut = (e: PointerEvent) => { if (e.pointerType === 'mouse' && !e.relatedTarget) toggle(false); }; // mouse left the window
+    const onOut = (e: PointerEvent) => { if (e.pointerType === 'mouse' && !e.relatedTarget) toggle(false); };
     document.addEventListener('pointermove', onMove);
     document.addEventListener('pointerout', onOut);
     document.addEventListener('astro:before-swap', () => { document.removeEventListener('pointermove', onMove); document.removeEventListener('pointerout', onOut); }, { once: true });
