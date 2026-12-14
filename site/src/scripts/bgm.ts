@@ -3,7 +3,7 @@ import { tapBgm, normGain, BGM_LUFS } from './audio';
 const cfg = document.querySelector<HTMLElement>('[data-bgm-cfg]');
 if (cfg) {
   const el = new Audio(cfg.dataset.src); el.loop = true; el.preload = 'none'; el.volume = 0;
-  const label = `BGM · ${cfg.dataset.name}`, norm = normGain(Number(cfg.dataset.lufs), BGM_LUFS);
+  const label = `BGM: ${cfg.dataset.name}`, norm = normGain(Number(cfg.dataset.lufs), BGM_LUFS);
   const store = { get: () => { try { return sessionStorage.getItem('jr.bgm') !== 'off'; } catch { return true; } }, set: (on: boolean) => { try { sessionStorage.setItem('jr.bgm', on ? 'on' : 'off'); } catch { } } };
   try { localStorage.removeItem('jr.bgm'); } catch { }
   let want = store.get(), feature = false, lobby = false, raf = 0;

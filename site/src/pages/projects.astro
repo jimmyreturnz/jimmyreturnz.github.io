@@ -4,10 +4,10 @@ import Vh from '../components/Vh.astro';
 import { projects } from '../data/site';
 const tags = ['all', ...new Set(projects.flatMap((p) => p.tags))];
 ---
-<Page title="Projects" description="Jimmy’s ML and data projects: shipment tracking and production OCR at BMW Group, and KatsuDon Editor, an open-source osu!taiko editor.">
+<Page title="Projects" description="Jimmy’s data and ML projects: shipment tracking, production OCR and alerts at BMW Group, smartphone addiction and breast cancer classifiers, and KatsuDon Editor.">
   <header class="page-hero">
     <h1>Projects</h1>
-    <p>Data and ML work from my internship at BMW Group, plus things I build for fun.</p>
+    <p>Data and ML work from my internship at BMW Group and my studies, plus things I build for fun.</p>
   </header>
 
   <div class="filters" role="group" aria-label="Filter projects">
@@ -16,29 +16,27 @@ const tags = ['all', ...new Set(projects.flatMap((p) => p.tags))];
   <p class="sr-only" aria-live="polite" data-count></p>
   <div class="projects">
     {projects.map((p) => (
-      <article class="card proj" data-tilt data-tags={p.tags.join(',')}>
-        <div class={`cover bg-${p.cover}`}>
-          {p.pinned && <span class="pin">★ PINNED</span>}
-          {p.logo ? <img src={p.logo} alt="" class="mark" width="64" height="64" /> : <Vh name={p.icon} class="mark" />}
-          {p.outcome.value && <p class="win"><b>{p.outcome.value.split('฿').map((part, i) => <>{i > 0 && <span class="baht" role="img" aria-label="baht">B</span>}{part}</>)}</b><span>{p.outcome.text}</span></p>}
-        </div>
-        <div class="body">
-          <div class="tags">{p.tags.map((t) => <span class="chip">{t}</span>)}</div>
-          <h2>{p.title}</h2>
-          <p class="sum">{p.summary}</p>
-          {(p.stack || p.role) && (
-            <dl class="facts">
-              {p.stack && <><dt>Stack</dt><dd translate="no">{p.stack}</dd></>}
-              {p.role && <><dt>Role</dt><dd>{p.role}</dd></>}
-            </dl>
-          )}
-          {(p.link || p.note) && (
-            <p class="links">
-              {p.link && <a href={p.link.href} target="_blank" rel="noopener noreferrer">{p.link.label}<span class="sr-only"> (opens in a new tab)</span></a>}
-              {p.note && <span class="meta">{p.note}</span>}
-            </p>
-          )}
-        </div>
+      <article class={`card proj t-${p.cover}`} data-tags={p.tags.join(',')}>
+        <header class="top">
+          <span class="ctx"><i aria-hidden="true"></i>{p.context}</span>
+          <span class="yr">{p.year}</span>
+        </header>
+        <h2>{p.title}</h2>
+        <p class="sum">{p.summary}</p>
+        {p.outcome.value && (
+          <div class="kpi">
+            <b>{p.outcome.value.split('฿').map((part, i) => <>{i > 0 && <span class="baht" role="img" aria-label="baht">B</span>}{part}</>)}</b>
+            <span>{p.outcome.text}</span>
+            {p.logo ? <img src={p.logo} alt="" class="mark" width="40" height="40" /> : <Vh name={p.icon} class="mark" />}
+          </div>
+        )}
+        {p.stack && <ul class="stack" aria-label="Tools" translate="no">{p.stack.split(', ').map((t) => <li>{t}</li>)}</ul>}
+        <footer class="foot">
+          {p.link
+            ? <a href={p.link.href} target="_blank" rel="noopener noreferrer">{p.link.label.replace(' ↗', '')} <span aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a>
+            : <span class="private">🔒 {p.note === 'internal' ? 'Internal tool' : 'Code private'}</span>}
+          {p.pinned && <span class="pin">Featured</span>}
+        </footer>
       </article>
     ))}
   </div>
@@ -46,27 +44,31 @@ const tags = ['all', ...new Set(projects.flatMap((p) => p.tags))];
 
 <style>
   .filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 20px}
-  .projects{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));padding-bottom:30px}
-  .proj{display:flex;flex-direction:column;overflow:hidden}
+  .projects{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));padding-bottom:30px}
+  .proj{--t:var(--pink);display:flex;flex-direction:column;gap:12px;padding:20px 22px 18px;box-shadow:4px 4px 0 var(--t);
+        transition:translate .25s cubic-bezier(.23,1,.32,1),box-shadow .25s cubic-bezier(.23,1,.32,1)}
+  .t-sky{--t:var(--sky)}.t-mint{--t:var(--mint)}.t-butter{--t:var(--butter)}.t-lav{--t:var(--lav)}.t-pink{--t:var(--pink)}
+  @media (hover:hover){ .proj:hover{translate:0 -4px;box-shadow:6px 8px 0 var(--t)} }
   .proj[hidden]{display:none}
-  .cover{position:relative;min-height:176px;border-bottom:var(--stroke) solid var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:44px 16px 14px;color:var(--on-pastel)}
-  .cover :global(.mark){position:absolute;right:14px;top:12px;width:64px;color:#fff}
-  .cover img.mark{height:auto;filter:drop-shadow(2px 0 #fff) drop-shadow(-2px 0 #fff) drop-shadow(0 2px #fff) drop-shadow(0 -2px #fff) drop-shadow(0 2px 3px color-mix(in srgb,var(--ink) 35%,transparent))}
-  .pin{position:absolute;left:10px;top:10px;font:700 11px var(--hud);letter-spacing:.1em;background:var(--navy);color:var(--butter);border-radius:99px;padding:4px 10px}
-  .win{position:relative;margin:0;display:flex;flex-direction:column;gap:4px;max-width:30ch}
-  .win b{font:clamp(34px,4vw,44px)/1 var(--display);font-variant-numeric:tabular-nums}
-  .win .baht{position:relative;font:inherit}
-  .win .baht::after{content:'';position:absolute;left:46%;top:.06em;bottom:.06em;width:.09em;border-radius:.05em;background:currentColor}
-  .win span:not(.baht){font-size:14px;font-weight:700;line-height:1.35;text-wrap:pretty}
-  .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-  .tags{display:flex;gap:6px;flex-wrap:wrap}
-  .tags .chip{font-size:11px;min-height:24px;padding:var(--nudge) 9px 0;cursor:default}
-  h2{font-size:19px;margin:2px 0 0}
-  .sum{margin:0;font-size:14.5px;text-wrap:pretty}
-  .facts{margin:2px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px}
-  .facts dt{color:var(--muted);font-weight:700}
-  .facts dd{margin:0;min-width:0}
-  .links{margin:auto 0 0;padding-top:4px;display:flex;gap:14px;align-items:center;font-size:14px}
+  .top{display:flex;justify-content:space-between;align-items:center;font:700 11px var(--hud);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .ctx{display:flex;align-items:center;gap:8px}
+  .ctx i{width:9px;height:9px;border-radius:50%;background:var(--t);outline:2px solid var(--ink)}
+  h2{font-size:21px;margin:0;line-height:1.2}
+  .sum{margin:-4px 0 0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+  .kpi{position:relative;display:grid;gap:4px;padding:14px 64px 14px 16px;border-radius:12px;background:color-mix(in srgb,var(--t) 38%,var(--paper));border:2px solid color-mix(in srgb,var(--t) 80%,var(--ink) 20%)}
+  .kpi b{font:clamp(30px,3.4vw,38px)/1 var(--display);font-variant-numeric:tabular-nums;color:var(--ink)}
+  .kpi > span{font-size:13px;font-weight:700;line-height:1.35;color:var(--ink);text-wrap:pretty}
+  .kpi .baht{position:relative;font:inherit}
+  .kpi .baht::after{content:'';position:absolute;left:46%;top:.06em;bottom:.06em;width:.09em;border-radius:.05em;background:currentColor}
+  .kpi :global(.mark){position:absolute;right:14px;top:14px;width:36px;height:auto;color:var(--ink);opacity:.85}
+  .stack{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .stack li{font:700 11.5px/1 var(--body);padding:6px 9px 4px;border-radius:7px;background:var(--sunk);border:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+  .foot{margin-top:auto;padding-top:12px;border-top:1.5px dashed var(--dash);display:flex;justify-content:space-between;align-items:center;font-size:14px}
+  .foot a{text-decoration:none}
+  .foot a:hover span{display:inline-block;translate:3px 0;transition:translate .2s}
+  .private{color:var(--muted);font-weight:700;font-size:13px}
+  .pin{font:700 10px var(--hud);letter-spacing:.12em;text-transform:uppercase;background:var(--navy);color:var(--butter);border-radius:99px;padding:5px 10px 4px}
+  :global(:root[data-theme="dark"]) .kpi{background:color-mix(in srgb,var(--t) 16%,var(--paper))}
 </style>
 
 <script>

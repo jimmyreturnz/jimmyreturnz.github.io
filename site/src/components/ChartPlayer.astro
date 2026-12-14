@@ -32,7 +32,7 @@ const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).
           <h3><span lang={/[^\x00-\x7F]/.test(c.artist) ? 'ja' : undefined}>{c.artist}</span> – {c.title}</h3>
           <div class="credits">
             <p>Music: <a href={c.songUrl ?? camelliaUrl} target="_blank" rel="noopener noreferrer">{c.artistLatin}</a> – {c.title}{c.album && <> (<i>{c.album}</i>)</>}</p>
-            <p>Chart: {c.difficulty} by {c.mapper} · {c.stars}★ · {c.bpm} BPM · {mmss(c.lengthSec)}</p>
+            <p>Chart: {c.difficulty} by {c.mapper}, {c.stars}★, {c.bpm} BPM, {mmss(c.lengthSec)}</p>
           </div>
 
           <div class="stats-head label">My ranking{c.keyMode && ` (${c.keyMode.toUpperCase()})`}</div>

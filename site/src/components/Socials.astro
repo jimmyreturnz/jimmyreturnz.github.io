@@ -9,7 +9,6 @@ const items = [
   { name: 'instagram', label: 'Instagram', href: profile.links.instagram },
   { name: 'discord', label: 'Discord (@jimmyreturnz)', href: profile.links.discord },
   { name: 'facebook', label: 'Facebook', href: profile.links.facebook },
-  { name: 'email', label: 'Email', href: `mailto:${profile.email}` },
 ] as const;
 ---
 <ul class:list={['socials', compact && 'compact']} aria-label="Find me on">

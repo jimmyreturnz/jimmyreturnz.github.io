@@ -6,7 +6,7 @@ import Sky from '../components/Sky.astro';
 interface Props { title: string; description?: string; jp?: boolean; noindex?: boolean }
 const { title, description, jp, noindex } = Astro.props;
 ---
-<Base title={`${title} · jimmyreturnz`} description={description} jp={jp} noindex={noindex}>
+<Base title={`${title} | jimmyreturnz`} description={description} jp={jp} noindex={noindex}>
   <Sky fixed />
   <div class="shell">
     <PortfolioHeader />

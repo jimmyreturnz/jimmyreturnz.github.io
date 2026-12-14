@@ -23,7 +23,7 @@ const { tetrio } = stats;
     <div class="card pad tstats" data-tilt>
       <div class="tid">
         {tetrio.avatar && <img src={tetrio.avatar} alt="TETR.IO avatar" width="56" height="56" decoding="async" />}
-        <div><b>{tetrio.username}</b><small>Tetra League · {tetrio.country === 'TH' ? '🇹🇭 Thailand' : tetrio.country}</small></div>
+        <div><b>{tetrio.username}</b><small>Tetra League | {tetrio.country === 'TH' ? '🇹🇭 Thailand' : tetrio.country}</small></div>
         {tetrio.league?.rank && <span class="rankbadge" title="Tetra League rank">{tetrio.league.rank.toUpperCase()}</span>}
       </div>
       <div class="tgrid" data-drop>

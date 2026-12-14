@@ -7,7 +7,7 @@ import { stats } from '../lib/stats';
 import sprite from '../../../assets/vectorheart/vectorheart.svg?raw';
 
 interface Props { title: string; description?: string; jp?: boolean ; noindex?: boolean }
-const { jp = false, noindex = false, title, description ='Apiwat Kongsawat (Jimmy, jimmyreturnz) is a Data Scientist & Developer in Bangkok, a data science intern at BMW Group, and an osu!taiko, osu!mania and TETR.IO player.' } = Astro.props;
+const { jp = false, noindex = false, title, description ='Apiwat Kongsawat (Jimmy, jimmyreturnz) is a Data Scientist & Developer in Bangkok, a former data science intern at BMW Group, and an osu!taiko, osu!mania and TETR.IO player.' } = Astro.props;
 const site = Astro.site;
 const canonical = site && new URL(Astro.url.pathname, site).href;
 const ogImage = site ? new URL('/og.png', site).href : '/og.png';
@@ -23,7 +23,7 @@ const person = {
 };
 ---
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
     <script is:inline>
       if (location.pathname === '/') document.documentElement.dataset.intro = 'on';
@@ -33,7 +33,7 @@ const person = {
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <meta name="theme-color" content="#fff8fc" />
+    <meta name="theme-color" content="#1f1e33" />
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="profile" />
     <meta property="og:title" content={title} />
@@ -50,14 +50,15 @@ const person = {
       try {
         const r = document.documentElement;
         r.dataset.motion = 'full';
-        if (localStorage.getItem('jr.theme') === 'dark') r.dataset.theme = 'dark';
-        r.dataset.motion = (localStorage.getItem('jr.motion') === 'system' && !location.search.includes('motion=full')) || location.search.includes('motion=system') ? 'system' : 'full';
+        r.dataset.theme = localStorage.getItem('jr.theme') || (matchMedia('(pointer: coarse) and (prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        r.dataset.motion = (sessionStorage.getItem('jr.motion') === 'system' && !location.search.includes('motion=full')) || location.search.includes('motion=system') ? 'system' : 'full';
       } catch {}
     </script>
     <ClientRouter fallback="swap" />
   </head>
   <body>
     <div hidden set:html={sprite} />
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="jr-glass" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="7" /><feDisplacementMap in="SourceGraphic" scale="14" xChannelSelector="R" yChannelSelector="G" /></filter></svg>
     <div hidden data-bgm-cfg data-src={bgm.file} data-lufs={bgm.lufs} data-name={`${bgm.artist} - ${bgm.title}`}></div>
     <slot />
     <Warp />

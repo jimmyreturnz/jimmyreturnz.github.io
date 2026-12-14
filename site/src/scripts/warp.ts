@@ -5,6 +5,7 @@ import { playOnce, prefetch, SFX } from './audio';
 
 prefetch(SFX.warp);
 let busy = false;
+document.addEventListener('astro:after-swap', () => { if (busy) document.documentElement.dataset.warp = 'on'; });
 document.addEventListener('click', (e) => {
   const a = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[data-warp]');
   if (!a || reduced() || busy || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || new URL(a.href).pathname === location.pathname) return;
@@ -26,12 +27,13 @@ document.addEventListener('click', (e) => {
         document.addEventListener('astro:page-load', () => requestAnimationFrame(() => requestAnimationFrame(() => res())), { once: true });
         setTimeout(res, 10000);
       });
+      document.documentElement.dataset.warp = 'on';
       void navigate(a.href);
       void wait.then(() => {
         const path = new URL(a.href).pathname, tab = document.querySelector<HTMLElement>(`.top .sections [data-nav="${path}"]`) ?? document.querySelector<HTMLElement>('.top .wordmark svg');
         const t = tab?.getBoundingClientRect(), tx = t ? t.left + t.width / 2 : 40, ty = t ? t.top + t.height / 2 : 30;
         const D = 0.4;
-        gsap.to(wash, { clipPath: `circle(0px at ${tx}px ${ty}px)`, duration: D, ease: 'power3.inOut', onComplete: () => { warp.style.display = 'none'; busy = false; } });
+        gsap.to(wash, { clipPath: `circle(0px at ${tx}px ${ty}px)`, duration: D, ease: 'power3.inOut', onComplete: () => { warp.style.display = 'none'; busy = false; delete document.documentElement.dataset.warp; } });
         gsap.delayedCall(D - 0.1, () => document.dispatchEvent(new Event('jr:warp-out')));
       });
     });

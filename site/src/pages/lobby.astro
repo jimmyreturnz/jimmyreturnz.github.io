@@ -15,7 +15,7 @@ import type { Stats } from '../../scripts/fetch-stats';
 const stats = rawStats as unknown as Stats;
 const avatar = stats.osu.avatar;
 ---
-<Base title="Apiwat Kongsawat (jimmyreturnz) · Data Scientist & Developer">
+<Base title="Apiwat Kongsawat (jimmyreturnz) | Data Scientist & Developer">
   <noscript><style>.lobby :is(.bar,.sky .h1,.sky .h2,.sky .s1,.sky .s2,.bubble,.id,.role,.about,.facts,.ctas,.socials,.player){opacity:1!important}</style></noscript>
   <div class="lobby">
     <Sky />
@@ -41,8 +41,8 @@ const avatar = stats.osu.avatar;
           </div>
           <div>
             <p class="hello" id="hi">Hello, I am</p>
-            <h1>{profile.handle}</h1>
-            <p class="names">{profile.fullName} ({profile.nickname})</p>
+            <h1><span class="fn">{profile.fullName}</span> <span class="nick">({profile.nickname})</span></h1>
+            <p class="names">also known as <b>{profile.handle}</b></p>
           </div>
         </div>
 
@@ -57,7 +57,9 @@ const avatar = stats.osu.avatar;
 
         <div class="ctas">
           <a class="enter-btn" href="/projects/" data-warp><Vh name="vh-heart-target" />ENTER</a>
-          <a class="btn" href={`mailto:${profile.email}`}>Say hi</a>
+          <a class="btn glass hire" href={`mailto:${profile.email}`} data-pls="pls 🥺">Hire me</a>
+
+          <a class="enter-btn resume" href={profile.resume} target="_blank" rel="noopener"><Vh name="vh-sparkle" />RESUME</a>
         </div>
         <Socials />
       </section>
@@ -84,8 +86,19 @@ const avatar = stats.osu.avatar;
   .avatar > :global(svg:not(.pin)){width:56%;color:#fff}
   .avatar :global(.pin){position:absolute;right:-12px;bottom:-10px;width:34px;color:var(--pink);transform:rotate(12deg)}
   .hello{margin:0;font-weight:700;color:var(--muted);font-size:15px}
-  h1{font-size:clamp(22px,3.5vw,42px);margin:0;line-height:1;white-space:nowrap}
-  .names{margin:4px 0 0;color:var(--muted);font-weight:700;font-size:14px}
+  h1{font-size:clamp(20px,2.7vw,36px);margin:0;line-height:1.1}
+  h1 .fn{white-space:nowrap}
+  h1 .nick{white-space:nowrap;color:var(--accent);font-size:.7em}
+  .names{margin:6px 0 0;color:var(--muted);font-weight:700;font-size:14px}
+  .names b{color:var(--ink)}
+  .hire{overflow:visible;box-shadow:3px 3px 0 var(--shadow-c),0 0 18px color-mix(in srgb,var(--pink) 70%,transparent),inset 0 2px 1px rgb(255 255 255/.85);animation:hire-glow 2.4s ease-in-out infinite;background:linear-gradient(120deg,color-mix(in srgb,var(--pink) 80%,transparent),color-mix(in srgb,var(--lav) 80%,transparent));color:var(--on-pastel)}
+  .hire::after{content:attr(data-pls);position:absolute;left:50%;bottom:calc(100% + 10px);translate:-50% 6px;scale:.6;opacity:0;pointer-events:none;white-space:nowrap;
+          background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:14px 14px 14px 4px;padding:4px 10px;font-size:13px;box-shadow:2px 2px 0 var(--pink);
+          transition:opacity .2s,translate .35s cubic-bezier(.3,1.6,.5,1),scale .35s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes hire-glow{50%{box-shadow:3px 3px 0 var(--shadow-c),0 0 28px color-mix(in srgb,var(--pink) 95%,transparent),inset 0 2px 1px rgb(255 255 255/.85)}}
+  .hire::before{background:linear-gradient(105deg,transparent 35%,rgb(255 255 255/.85) 50%,transparent 65%) -150% 0/250% 100% no-repeat,radial-gradient(120% 70% at 30% 0%,rgb(255 255 255/.6),transparent 55%);animation:hire-shine 3s ease-in-out infinite}
+  @keyframes hire-shine{0%,55%{background-position:150% 0,0 0}100%{background-position:-150% 0,0 0}}
+  .hire:hover::after,.hire:focus-visible::after{opacity:1;translate:-50% 0;scale:1}
   .role{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
   .role b{font:clamp(16px,2.2vw,22px)/1.2 var(--display);background:var(--mint);color:var(--on-pastel);border:var(--stroke) solid var(--ink);
           border-radius:12px;padding:6px 14px;box-shadow:3px 3px 0 var(--shadow-c)}
@@ -95,7 +108,9 @@ const avatar = stats.osu.avatar;
   .facts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
   .facts .chip{cursor:default}
   .facts .open{background:var(--butter);color:var(--on-pastel)}
-  .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:4px}
+  .ctas{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:14px;margin-top:4px}
+  .ctas .resume{grid-column:1 / -1;justify-content:center}
+  .ctas .hire{align-self:stretch;justify-content:center;font-size:17px}
 
   .enter-btn{display:inline-flex;align-items:center;gap:12px;border:4px solid var(--navy);border-radius:99px;background:var(--navy);color:var(--butter);
      font:clamp(20px,2.4vw,26px)/1 var(--display);letter-spacing:.08em;padding:10px 28px 10px 14px;text-decoration:none;box-shadow:5px 5px 0 var(--pink);
@@ -109,7 +124,7 @@ const avatar = stats.osu.avatar;
   }
   @media (max-width:520px){
     .id{flex-direction:column;align-items:flex-start;gap:14px}
-    h1{font-size:clamp(22px,8.4vw,38px)}
+    h1{font-size:clamp(22px,7.4vw,34px)}
     .facts .chip{white-space:normal;text-align:left;line-height:1.3;padding-block:6px 4px}
   }
 </style>

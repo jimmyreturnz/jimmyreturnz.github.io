@@ -6,14 +6,13 @@ export const profile = {
   role: 'Data Scientist & Developer',
   aspiration: 'on my way to AI Engineer',
   bio: [
-    'I build data and ML tools for the production team at BMW Group in Rayong, such as a shipment tracker that cut airfreight cost by 15% and an OCR system for the line.',
-    'You might also know me from osu!taiko, osu!mania or TETR.IO :D',
-    'I’m also a big fan of hardcore EDM, J-CORE, Speedcore, artcore, classical pieces, and MapleStory OST!',
+    'I turn raw data into tools that real teams use every day, most recently as a data science intern at BMW Group.',
   ],
-  study: 'Mahidol University, graduating 2027',
+  study: 'Mahidol University, graduating Oct 2027',
+  resume: '/Apiwat_Kongsawat_Resume.pdf',
   location: 'Bangkok, Thailand' as string | null,
   languages: 'TH / EN / JP (ちょっと)',
-  openTo: 'Data Scientist positions' as string | null,
+  openTo: 'Data Scientist / AI + Data Positions' as string | null,
   email: 'apiwatkon.rtz@gmail.com',
   links: {
     github: 'https://github.com/jimmyreturnz',
@@ -35,8 +34,10 @@ export const github = {
 
 export type Project = {
   title: string;
+  context: string;
+  year: string;
   pinned?: boolean;
-  tags: ('data' | 'dev' | 'work' | 'open source')[];
+  tags: ('data' | 'ml' | 'dev' | 'work' | 'open source')[];
   summary: string;
   outcome: { value: string | null; text: string | null };
   stack: string | null;
@@ -49,18 +50,30 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-  { title: 'Shipment Tracking', pinned: true, tags: ['data', 'work'], cover: 'sky', icon: 'vh-ship',
-    summary: 'Tracks shipments and predicts their ETA with an automated pipeline that sends a daily email notification to the logistics team.',
+  { title: 'Shipment Tracking', context: 'BMW Group', year: '2026', pinned: true, tags: ['data', 'work'], cover: 'sky', icon: 'vh-ship',
+    summary: 'Predicts when inbound shipments will arrive, so logistics can act on late parts before they stop the line. Runs daily and emails a report.',
     outcome: { value: '−35%', text: 'chance of a line stop from late parts, and 15% lower airfreight cost' },
-    stack: 'Python · pandas · web scraping · Power Automate', role: 'Data Scientist intern, BMW Group', link: null, note: 'code private' },
-  { title: 'Production-scale OCR', pinned: true, tags: ['data', 'work'], cover: 'mint', icon: 'vh-camera',
-    summary: 'Fine-tuned an OCR model (PaddleOCR PP-OCRv6) for internally developed software to verify the completeness of hand-stamped transmission indices.',
+    stack: 'Python, pandas, web scraping, Power Automate', role: 'Data Scientist intern, BMW Group', link: null, note: 'code private' },
+  { title: 'Production-scale OCR', context: 'BMW Group', year: '2026', pinned: true, tags: ['data', 'work'], cover: 'mint', icon: 'vh-camera',
+    summary: 'Checks that hand-stamped transmission indices are complete, using a fine-tuned OCR model wired into the line’s PLCs.',
     outcome: { value: '≥ ฿500k', text: 'saved compared with buying a dedicated vision system' },
-    stack: 'Python · PaddleOCR (PP-OCRv6) · OPC UA / PLC', role: 'Data Scientist intern, BMW Group', link: null, note: 'code private' },
-  { title: 'KatsuDon Editor', pinned: true, tags: ['dev', 'open source'], cover: 'butter', icon: 'vh-chevrons', logo: '/projects/katsudon-logo.svg',
-    summary: 'An external osu!taiko editor that arranges notes into shapes and handles complex speed alterations, making gimmick map creation a more comfortable experience for mappers.',
+    stack: 'Python, PaddleOCR (PP-OCRv6), OPC UA / PLC', role: 'Data Scientist intern, BMW Group', link: null, note: 'code private' },
+  { title: 'Production Alerts', context: 'BMW Group', year: '2026', tags: ['data', 'work'], cover: 'butter', icon: 'vh-eq',
+    summary: 'Automated alerts for machine downtime, NOK processes and expiring quality alerts, so nobody has to check by hand.',
+    outcome: { value: '~4 h', text: 'of manual work saved every week' },
+    stack: 'Power Automate', role: 'Data Scientist intern, BMW Group', link: null, note: 'internal' },
+  { title: 'Smartphone Addiction Prediction', context: 'Solo project', year: '2026', pinned: true, tags: ['data', 'ml'], cover: 'lav', icon: 'vh-target',
+    summary: 'Predicts smartphone addiction from the usage habits of 7,500 users with a kNN, Naive Bayes and CART majority-vote ensemble.',
+    outcome: { value: '93%', text: 'accuracy from the majority-vote ensemble' },
+    stack: 'R, caret, kNN, Naive Bayes, CART', role: 'Solo', link: { label: 'Kaggle notebook ↗', href: 'https://www.kaggle.com/code/jimmyreturnz/smartphone-addiction-analysis' } },
+  { title: 'Breast Cancer Classification', context: 'Solo project', year: '2024', tags: ['data', 'ml'], cover: 'pink', icon: 'vh-heart-target',
+    summary: 'Classifies 569 tumours as malignant or benign with a tuned logistic regression on 4 hand-picked features.',
+    outcome: { value: '92%', text: 'accuracy using 4 of 30 features' },
+    stack: 'Python, scikit-learn, pandas, seaborn', role: 'Solo', link: { label: 'GitHub ↗', href: 'https://github.com/jimmyreturnz/Exploratory-Data-Analysis-of-Breast-Cancer-Wisconsin' } },
+  { title: 'KatsuDon Editor', context: 'Open source', year: '2026', tags: ['dev', 'open source'], cover: 'sky', icon: 'vh-chevrons', logo: '/projects/katsudon-logo.svg',
+    summary: 'A desktop editor for osu!taiko that arranges notes into shapes and handles complex speed changes for gimmick mappers.',
     outcome: { value: '258', text: 'downloads and 12 stars on GitHub' },
-    stack: 'Python · PySide6 · PyInstaller', role: 'Solo',
+    stack: 'Python, PySide6, PyInstaller', role: 'Solo',
     link: { label: 'GitHub ↗', href: 'https://github.com/jimmyreturnz/KatsuDonEditor' } },
 ];
 
@@ -129,17 +142,17 @@ export const charts: Record<'taiko' | 'mania4k' | 'mania7k', Chart> = {
 
 export const setups: { group: string; items: { label: string; value: string | null }[] }[] = [
   { group: 'osu!taiko', items: [{ label: 'Keys', value: 'C V , .' }, { label: 'Keyboard', value: 'Keychron K10' }] },
-  { group: 'osu!mania', items: [{ label: 'Keys (4K)', value: 'C V , .' }, { label: 'Keys (7K)', value: 'S D F Space J K L' }, { label: 'Keyboard', value: 'Keychron K10' }, { label: 'Scroll speed', value: '29 (4K) · 32 (7K)' }] },
-  { group: 'TETR.IO', items: [{ label: 'Handling', value: 'DAS 4.2 · ARR 0 · DCD 0.1 · SDF ∞' }] },
+  { group: 'osu!mania', items: [{ label: 'Keys (4K)', value: 'C V , .' }, { label: 'Keys (7K)', value: 'S D F Space J K L' }, { label: 'Keyboard', value: 'Keychron K10' }, { label: 'Scroll speed', value: '29 (4K), 32 (7K)' }] },
+  { group: 'TETR.IO', items: [{ label: 'Handling', value: 'DAS 4.2, ARR 0, DCD 0.1, SDF ∞' }] },
 ];
 
 export type Moment = { what: string; short: string; where: string; blurb?: string; from: string; to: string | null; expected?: boolean; lane: 0 | 1 | 2; highlight?: boolean };
 export const timeline: Moment[] = [
-  { what: 'Triam Udom Suksa Pattanakarn School', short: 'Triam Udom Suksa Pattanakarn', where: 'High school · Intensive English + Science and Mathematics Program', from: '2017-05', to: '2023-02', lane: 0 },
-  { what: 'Mahidol University', short: 'Mahidol University', where: 'Bachelor’s degree, Industrial Mathematics and Data Science', from: '2023-08', to: '2027-05', expected: true, lane: 0 },
-  { what: 'MU Mental Math Competition', short: 'MU Mental Math Competition', where: 'Founder & Project Manager · Mahidol University', highlight: true, lane: 1, from: '2024-04', to: null,
-    blurb: '700+ participants from 100+ schools across Thailand. Python and Google Sheets workflows cut manual processing time by 67%.' },
-  { what: 'Data Scientist (Internship)', short: 'BMW Group', where: 'BMW Group · Rayong, Thailand · Production team of BMW Parts Manufacturing', from: '2026-06', to: null, lane: 2 },
+  { what: 'Triam Udom Suksa Pattanakarn School', short: 'Triam Udom Suksa Pattanakarn', where: 'High school, Intensive English + Science and Mathematics Program', from: '2017-05', to: '2023-02', lane: 0 },
+  { what: 'Mahidol University', short: 'Mahidol University', where: 'Bachelor’s degree, Industrial Mathematics and Data Science', from: '2023-08', to: '2027-10', expected: true, lane: 0 },
+  { what: 'MU Mental Math Competition', short: 'MU Mental Math Competition', where: 'Founder & Project Manager, Mahidol University', highlight: true, lane: 1, from: '2024-04', to: null,
+    blurb: 'A nationwide mental math competition for lower and upper secondary students, first held on 17 August 2024 at Mahidol University, Phaya Thai campus, run with the Department of Mathematics (Industrial Mathematics and Data Science). 700+ participants from 100+ schools. Python and Google Sheets workflows cut manual processing time by 67%.' },
+  { what: 'Data Scientist (Internship)', short: 'BMW Group', where: 'BMW Group, Rayong, Thailand, Production team of BMW Parts Manufacturing', from: '2026-06', to: '2026-11', lane: 2 },
 ];
 
 type Person = { name: string; link: string | null; tint?: string };
@@ -149,7 +162,7 @@ const tetrio = (name: string, id = name.toLowerCase()): Person => ({ name, link:
 export const shoutouts: { group: string; tint: 'sky' | 'pink' | 'lav'; people: Person[]; note?: string }[] = [
   { group: 'My mentors at BMW Parts Manufacturing', tint: 'sky', people: [{ name: 'K. Surachai', link: null }, { name: 'K. Nerannit', link: null }],
     note: 'They always helped and supported me during my 6-month internship, and I learned a lot from them.' },
-  { group: 'Friends', tint: 'sky', people: az([{ name: 'Penumbra (SGR)', link: null, tint: '#ff7eb6' }, ...['SakuraSK', 'Suthep', 'banktammatorn', 'Deadman033', 'U2', 'JameZK', 'Mayo', 'Acetyline', 'uoioza.123', 'Malika'].map((name) => ({ name, link: null }))]) },
+  { group: 'Friends', tint: 'sky', people: az([{ name: 'penumbra', link: null, tint: '#ff7eb6' }, ...['SakuraSK', 'Suthep', 'banktammatorn', 'Deadman033', 'U2', 'JameZK', 'Mayo', 'Acetyline', 'uoioza.123', 'Malika', 'Pheehandy'].map((name) => ({ name, link: null }))]) },
   { group: 'osu!', tint: 'pink', people: az([...['riunosk', 'HowToPlayLN', 'Ph0eNiiXZ', 'niboshii', 'Edge2q', 'shiffon2q', 'nisio', 'marusuke75', 'KGYMN2q', 'maruaki101', 'suthepzaza', 'KenZ', 'LostCool', 'haru', 'banan'].map(osu), { name: 'Raytoly', link: null }]) },
   { group: 'TETR.IO', tint: 'lav', people: az([...['Nakamura', 'Mickeyzch', 'Realohmkung', 'Noelthewitch', 'Xylizca', '13asuu', 'efu', 'Yuya_', 'Takaboutfruit', 'Junseokyee', 'xx_rufisback_xx', 'Opico_123_JP'].map((n) => tetrio(n)), tetrio('Xen1al', 'xen1el'), tetrio('Khetsophon', 'khetsopon')]) },
 ];

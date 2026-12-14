@@ -16,7 +16,7 @@ const stages = timeline.map((t) => {
   return { ...t, x: a * MW, w: months * MW, range: `${fmt(t.from)} – ${t.to ? fmt(t.to) : 'Present'}${t.expected ? ' (expected)' : ''}`, dur: dur(months) };
 });
 ---
-<Page title="About" jp description="About Jimmy (Apiwat Kongsawat, jimmyreturnz), data scientist intern at BMW Group and Mahidol University student. Skills, setups and timeline.">
+<Page title="About" jp description="About Jimmy (Apiwat Kongsawat, jimmyreturnz), former data scientist intern at BMW Group and Mahidol University student. Skills, setups and timeline.">
   <header class="page-hero">
     <h1>About</h1>
     <p class="intro">I’m Apiwat Kongsawat (Jimmy), also known as jimmyreturnz.<br />I study Industrial Mathematics &amp; Data Science at Mahidol University and enjoy putting data to work, whether on a production line, in a logistics team, at a nationwide competition, or in my own projects.</p>
@@ -80,7 +80,7 @@ const stages = timeline.map((t) => {
   .srow:first-child{border-top:0}
   .srow dt{font:15px/1.4 var(--display)}
   .srow dd{margin:0;min-width:0;overflow-wrap:break-word;font-size:15px;line-height:1.7}
-  .srow dd > *:not(:last-child)::after{content:'·';margin:0 .55em;color:var(--dash);font-weight:700}
+  .srow dd > *:not(:last-child)::after{content:'/';margin:0 .55em;color:var(--dash);font-weight:700}
   .srow:last-child dd{color:var(--muted)}
   @media (max-width:640px){ .skills{padding:4px 16px} .srow{grid-template-columns:minmax(0,1fr)} }
   .grid3 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}

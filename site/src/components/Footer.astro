@@ -8,7 +8,7 @@ import { pages } from '../data/pages';
   <div class="wrap fgrid">
     <div>
       <a class="wordmark" href="/lobby/"><Vh name="vh-heart" />jimmyreturnz</a>
-      <p class="meta">{profile.role} · {profile.location}</p>
+      <p class="meta">{profile.role}, {profile.location}</p>
       <nav aria-label="Footer" class="fnav">{pages.map((p) => <a href={p.href}>{p.label}</a>)}</nav>
     </div>
     <div>
@@ -24,11 +24,11 @@ import { pages } from '../data/pages';
           <li>{c.songUrl ? <a href={c.songUrl} target="_blank" rel="noopener noreferrer">{c.artistLatin} – {c.title}</a> : <>{c.artistLatin} – {c.title}</>}{c.album && <> (<i>{c.album}</i>)</>}<br /><span>chart: {c.difficulty} by {c.mapper}{c.permission && `, ${c.permission}`}</span></li>
         ))}
       </ul>
-      <p class="meta">BGM: {bgm.artist} – {bgm.title} ({bgm.game}), piano arrangement by <a href={bgm.arrangementUrl} target="_blank" rel="noopener noreferrer">{bgm.arranger}</a>.</p>
       <p class="meta">Songs by <a href={camelliaUrl} target="_blank" rel="noopener noreferrer">Camellia</a></p>
+      <p class="meta">BGM: {bgm.artist} – {bgm.title} ({bgm.game}), piano arrangement by <a href={bgm.arrangementUrl} target="_blank" rel="noopener noreferrer">{bgm.arranger}</a>.</p>
     </div>
   </div>
-  <p class="wrap tiny">© {new Date().getFullYear()} jimmyreturnz · <a href="/lobby/">Back to the Lobby</a> · <a href="/" data-astro-reload>Replay intro</a></p>
+  <p class="wrap tiny">© {new Date().getFullYear()} jimmyreturnz | <a href="/lobby/">Back to the Lobby</a> | <a href="/" data-astro-reload>Replay intro</a></p>
 </footer>
 
 <style>

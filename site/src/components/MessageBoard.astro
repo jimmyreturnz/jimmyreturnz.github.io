@@ -1,6 +1,7 @@
 ---
 const api = import.meta.env.PUBLIC_API_URL as string | undefined, sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY as string | undefined;
 ---
+<a class="tg starbtn" href="https://github.com/jimmyreturnz/jimmyreturnz.github.io" target="_blank" rel="noopener noreferrer" title="Star this site on GitHub"><span class="ic" aria-hidden="true">⭐</span><span>Star</span></a>
 {api && sitekey && (
   <>
     <button type="button" class="tg chatbtn" data-chat-btn aria-haspopup="dialog" aria-expanded="false" aria-controls="board" title="Message Board"><span class="ic" aria-hidden="true">💬</span><span>Chat</span></button>
@@ -112,7 +113,7 @@ const api = import.meta.env.PUBLIC_API_URL as string | undefined, sitekey = impo
           ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); void save(); } else if (e.key === 'Escape') done(); });
           p.replaceWith(ta); ta.after(err); eb.hidden = true;
           ta.style.height = `${Math.min(ta.scrollHeight, 200)}px`; ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
-          err.textContent = 'Enter to save · Esc to cancel';
+          err.textContent = 'Enter to save, Esc to cancel';
         });
         head.append(eb);
       }
@@ -210,10 +211,10 @@ const api = import.meta.env.PUBLIC_API_URL as string | undefined, sitekey = impo
 </script>
 
 <style>
-  .chatbtn{margin-left:auto}
-  .chatbtn ~ :global(.settings){margin-left:0}
-  .chatbtn .ic{font-size:15px;line-height:1}
-  @media (max-width:820px){ .chatbtn span.ic{display:inline} }
+  .starbtn{margin-left:auto;color:var(--ink);text-decoration:none}
+  .starbtn ~ :global(.settings){margin-left:0}
+  .chatbtn .ic,.starbtn .ic{font-size:15px;line-height:1}
+  @media (max-width:820px){ .chatbtn span.ic,.starbtn span.ic{display:inline} }
   .board{border:0;padding:0;background:none;width:min(440px,calc(100vw - 32px));max-width:none;max-height:none;margin:auto 16px 16px auto;overflow:visible;color:var(--ink)}
   .board::backdrop{background:color-mix(in srgb,#1f1e33 calc(var(--bd,0) * 35%),transparent);
     -webkit-backdrop-filter:blur(calc(var(--bd,0) * 2px));backdrop-filter:blur(calc(var(--bd,0) * 2px))}

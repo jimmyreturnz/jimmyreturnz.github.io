@@ -18,13 +18,15 @@ const BIOS = [
 const INTRO_SPEED = 0.5;
 const HOLD = 1.4;
 
+let lobbySeen = false;
 export function lobbyIn(delay = 0) {
   document.dispatchEvent(new Event('jr:lobby'));
-  playOnce(SFX.welcome, { duck: false, wait: false });
   const els = gsap.utils.toArray<HTMLElement>(LOBBY), lobby = document.querySelector<HTMLElement>('.lobby');
   const show = () => lobby?.classList.add('in');
+  const first = !lobbySeen; lobbySeen = true;
+  if (first) playOnce(SFX.welcome, { duck: false, wait: false });
   if (!els.length) return show();
-  if (reduced()) { gsap.set(els, { clearProps: 'all' }); return show(); }
+  if (reduced() || !first) { gsap.set(els, { clearProps: 'all' }); return show(); }
   gsap.delayedCall(delay + 0.45, () => { const pc = document.querySelector<HTMLElement>('.lobby .player'); if (pc) rollIn(pc); });
   gsap.fromTo(els, { y: 24, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, delay, stagger: 0.06, ease: 'back.out(1.4)', clearProps: root.dataset.intro ? '' : 'all' });
   show();

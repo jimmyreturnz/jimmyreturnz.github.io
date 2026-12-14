@@ -100,13 +100,6 @@ const tabs: { id: string; label: string; icon: 'github' | 'osu-taiko' | 'osu-man
           <div class="hm-legend" aria-hidden="true">less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> more</div>
         </div>
       )}
-      {t.id === 'github' && (
-        <div class="langs">
-          <div class="label">Top languages</div>
-          <div class="langbar">{(gh.languages ?? []).map((l, k) => <i style={`width:${l.share}%`} class={['bg-sky','bg-pink','bg-mint','bg-butter'][k % 4]} />)}</div>
-          <div class="legend">{(gh.languages ?? []).map((l, k) => <span><i class={['bg-sky','bg-pink','bg-mint','bg-butter'][k % 4]} />{l.name} {Math.round(l.share)}%</span>)}</div>
-        </div>
-      )}
       <footer><a href={t.href} target="_blank" rel="noopener noreferrer">View {t.label} profile ↗</a></footer>
     </div>
   ))}
@@ -149,11 +142,6 @@ const tabs: { id: string; label: string; icon: 'github' | 'osu-taiko' | 'osu-man
   .l4{background:var(--pink)}
   .hm-legend{display:flex;align-items:center;justify-content:flex-end;gap:3px;font-size:11px;color:var(--muted);font-weight:700}
   .hm-legend i{width:10px;height:10px}
-  .langs{padding:0 16px 10px}
-  .langbar{display:flex;height:12px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;margin:6px 0}
-  .langbar i{display:block;height:100%}
-  .legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);font-weight:700}
-  .legend i{display:inline-block;width:10px;height:10px;border:2px solid var(--ink);border-radius:3px;margin-right:4px;vertical-align:-1px}
   footer{padding:0 16px 14px;font-size:13px;text-align:right}
 </style>
 
